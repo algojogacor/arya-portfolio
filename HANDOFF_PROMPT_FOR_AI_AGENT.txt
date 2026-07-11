@@ -1,0 +1,29 @@
+You are continuing work on the attached “Arya Portfolio Sakura × Laras” Next.js project.
+
+Read these files before editing anything:
+1. START_HERE.md
+2. AGENTS.md
+3. AI_AGENT_HANDOFF.md
+4. docs/01_LOCAL_INSTALLATION.md through docs/08_RELEASE_CHECKLIST.md
+5. README.md
+
+Core requirements:
+- Preserve the Japanese Sakura ink-wash editorial design and polished typography.
+- Laras is the lead project. JalaAgent is retired and must never return.
+- Preserve every verified item about Arya: projects, skills, journey, education, languages, achievements, certificates, Now, tools, writing, guestbook, and contact links.
+- All important content must remain easy to manage through /config.
+- Use Supabase PostgreSQL, Auth, and Storage as implemented. Runtime access remains server-side. Never expose the secret/service-role key.
+- Keep RLS enabled and do not create broad anon policies without explicit approval.
+- Make schema changes additive and update both prisma/schema.prisma and supabase/schema.sql.
+- Never invent screenshots, achievements, testimonials, clients, metrics, dates, or outcomes.
+- Preserve accessibility, keyboard navigation, reduced motion, and full responsiveness.
+- Do not create branches, commit, or push unless explicitly requested.
+- Keep dependencies lean and update documentation for any setup or architecture change.
+
+Before finishing, run:
+- npm run lint
+- npm run typecheck
+- npm run build
+- npm run env:check and npm run supabase:check when credentials are available
+
+Return a clean ZIP without node_modules, .next, .env.local, caches, or credentials. Clearly report changes, tests, and anything not verified.

@@ -1,0 +1,147 @@
+generator client {
+  provider   = "prisma-client-js"
+  engineType = "client"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model SiteSettings {
+  id               String   @id @default("main")
+  name             String
+  heroEyebrow      String
+  heroTitle        String
+  heroStatement    String
+  heroDescription  String
+  heroArtworkUrl   String?
+  location         String
+  timezone         String
+  email            String
+  profileImageUrl  String?
+  aboutTitle       String
+  aboutBody        String
+  availability     String
+  skills           Json
+  experience       Json
+  signals          Json
+  achievements     Json
+  milestones       Json
+  education        Json
+  languages        Json
+  skillCategories  Json
+  currentBuilding  Json
+  nowFocus         Json
+  nowVibe          Json
+  toolCategories   Json
+  testimonials     Json
+  nowLastUpdated   String
+  certificateBundleUrl String?
+  guestbookEnabled     Boolean  @default(true)
+  guestbookTitle       String   @default("Leave a trace in the guestbook.")
+  guestbookBody        String   @default("A short note, question, or observation is welcome. New entries are reviewed before they appear publicly.")
+  githubUrl        String?
+  linkedinUrl      String?
+  instagramUrl     String?
+  resumeUrl        String?
+  contactTitle     String
+  contactBody      String
+  seoTitle         String
+  seoDescription   String
+  updatedAt        DateTime @updatedAt
+  createdAt        DateTime @default(now())
+}
+
+model Project {
+  id             String          @id @default(cuid())
+  slug           String          @unique
+  title          String
+  indexLabel     String
+  summary        String
+  context        String
+  problem        String
+  constraints    String
+  architecture   String
+  decisions      String
+  outcome        String
+  learnings      String
+  role           String
+  year           String
+  status         String
+  stack          Json
+  features       Json
+  metrics        ProjectMetric[]
+  media          ProjectMedia[]
+  repositoryUrl  String?
+  liveUrl        String?
+  coverUrl       String?
+  featured       Boolean         @default(false)
+  published      Boolean         @default(false)
+  sortOrder      Int             @default(0)
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+}
+
+model ProjectMetric {
+  id        String  @id @default(cuid())
+  label     String
+  value     String
+  sortOrder Int     @default(0)
+  projectId String
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+model ProjectMedia {
+  id        String  @id @default(cuid())
+  url       String
+  alt       String
+  caption   String?
+  sortOrder Int     @default(0)
+  projectId String
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+model Post {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  excerpt     String
+  content     String
+  date        DateTime
+  readingTime String
+  category    String
+  tags        Json
+  coverUrl    String?
+  published   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Revision {
+  id         String   @id @default(cuid())
+  entityType String
+  entityId   String
+  snapshot   Json
+  createdAt  DateTime @default(now())
+
+  @@index([entityType, entityId, createdAt])
+}
+
+
+model GuestbookEntry {
+  id         String   @id @default(cuid())
+  name       String
+  message    String
+  website    String?
+  status     String   @default("pending")
+  ipHash     String?
+  userAgent  String?
+  approvedAt DateTime?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([status, createdAt])
+  @@index([ipHash, createdAt])
+}
