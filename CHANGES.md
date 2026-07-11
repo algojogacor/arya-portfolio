@@ -9,7 +9,9 @@
 
 ## Configuration
 
-- Replaced the form-first dashboard with a same-origin visual editor that renders the real public routes and supports direct inline text editing.
+- Replaced the form-first dashboard with a same-origin visual editor that renders real public components and selects properties directly from the canvas.
+- Replaced iframe DOM mutation with a React draft preview bridge, property inspector, local recovery, real undo/redo, draft CRUD, and responsive preview modes.
+- Added server-side Zod validation, optimistic version baselines, structured save states, and an additive atomic Supabase RPC migration.
 - Added homepage, project case-study, and note canvases with desktop, tablet, and mobile preview widths, undo/reset controls, and revision-protected visual saves.
 - Moved the complete legacy settings, project, note, guestbook, and revision capabilities into expandable advanced-management sections without removing fields or actions.
 - Expanded Site Settings with editable structured sections for every restored content group.

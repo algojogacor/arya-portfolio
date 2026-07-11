@@ -1,0 +1,21 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { PortfolioDraftSchema, validationIssues } from "./schema";
+import { fallbackPosts, fallbackProjects, fallbackSettings } from "@/lib/portfolio-data";
+
+test("a complete existing portfolio draft validates", () => {
+  const result = PortfolioDraftSchema.safeParse({ settings: fallbackSettings, projects: fallbackProjects, posts: fallbackPosts });
+  assert.equal(result.success, true);
+});
+
+test("validation returns field-specific paths", () => {
+  const result = PortfolioDraftSchema.safeParse({ settings: { ...fallbackSettings, email: "not-an-email" }, projects: fallbackProjects, posts: fallbackPosts });
+  assert.equal(result.success, false);
+  if (result.success) return;
+  assert.ok(validationIssues(result.error).some((issue) => issue.path === "settings.email"));
+});
+
+test("retired JalaAgent slugs are rejected", () => {
+  const result = PortfolioDraftSchema.safeParse({ settings: fallbackSettings, projects: [{ ...fallbackProjects[0], slug: "jalaagent" }], posts: fallbackPosts });
+  assert.equal(result.success, false);
+});

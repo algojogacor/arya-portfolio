@@ -120,13 +120,21 @@ model Post {
 }
 
 model Revision {
-  id         String   @id @default(cuid())
-  entityType String
-  entityId   String
-  snapshot   Json
-  createdAt  DateTime @default(now())
+  id            String   @id @default(cuid())
+  entityType    String
+  entityId      String
+  snapshot      Json
+  actorId       String?
+  changedFields Json     @default("[]")
+  before        Json?
+  after         Json?
+  sourceAction  String   @default("legacy")
+  label         String?
+  requestId     String?
+  createdAt     DateTime @default(now())
 
   @@index([entityType, entityId, createdAt])
+  @@index([requestId])
 }
 
 

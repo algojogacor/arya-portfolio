@@ -17,7 +17,7 @@ export function ProfileSection({ settings }: { settings: SiteSettingsData }) {
 
         <div className="profile-grid">
           <Reveal className="profile-story" delay={0.03}>
-            {settings.profileImageUrl ? <figure className="about-portrait profile-portrait"><img src={settings.profileImageUrl} alt={`${settings.name} portrait`} /></figure> : null}
+            {settings.profileImageUrl ? <figure className="about-portrait profile-portrait" data-editor-entity="settings" data-editor-field="profileImageUrl"><img src={settings.profileImageUrl} alt={`${settings.name} portrait`} /></figure> : null}
             <p className="profile-kicker">Builder first · systems-minded · product-aware</p>
             <h3 data-editor-entity="settings" data-editor-field="aboutTitle">{settings.aboutTitle}</h3>
             <p className="profile-lead" data-editor-entity="settings" data-editor-field="aboutBody">{settings.aboutBody}</p>

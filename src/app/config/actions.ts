@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { assertAdmin } from "@/lib/auth";
 import { databaseConfigured, getDatabase } from "@/lib/db";
-import type { PortfolioPost, PortfolioProject, SiteSettingsData } from "@/lib/portfolio-data";
+import { BaselineSchema, PortfolioDraftSchema, validationIssues, type ValidationIssue } from "@/lib/editor/schema";
 
 function requireDatabase() { if (!databaseConfigured()) throw new Error("Supabase database is not configured."); }
 function text(form: FormData, key: string, fallback = "") { const value = form.get(key); return typeof value === "string" ? value.trim() : fallback; }
@@ -33,98 +33,50 @@ async function revision(entityType: string, entityId: string, snapshot: unknown)
   await fail(error, "Could not create revision.");
 }
 
-const visualSettingsFields = [
-  "name", "heroEyebrow", "heroTitle", "heroStatement", "heroDescription", "heroArtworkUrl", "location", "timezone", "email", "profileImageUrl",
-  "aboutTitle", "aboutBody", "availability", "skills", "experience", "signals", "achievements", "milestones", "education", "languages", "skillCategories",
-  "currentBuilding", "nowFocus", "nowVibe", "toolCategories", "testimonials", "nowLastUpdated", "certificateBundleUrl", "guestbookEnabled", "guestbookTitle",
-  "guestbookBody", "githubUrl", "linkedinUrl", "instagramUrl", "resumeUrl", "contactTitle", "contactBody", "seoTitle", "seoDescription",
-] as const satisfies readonly (keyof SiteSettingsData)[];
-
-const visualProjectFields = ["title", "indexLabel", "summary", "context", "problem", "constraints", "architecture", "decisions", "outcome", "learnings", "role", "year", "status", "features"] as const satisfies readonly (keyof PortfolioProject)[];
-const visualPostFields = ["title", "excerpt"] as const satisfies readonly (keyof PortfolioPost)[];
-
-function visualJson(form: FormData, key: string, maxLength = 500_000): unknown {
+function visualJson(form: FormData, key: string, maxLength = 1_500_000): unknown {
   const raw = form.get(key);
-  if (typeof raw !== "string" || raw.length > maxLength) throw new Error(`Invalid ${key} payload.`);
-  const parsed: unknown = JSON.parse(raw);
-  validateVisualValue(parsed);
-  return parsed;
+  if (typeof raw !== "string" || raw.length > maxLength) return null;
+  try { return JSON.parse(raw); } catch { return null; }
 }
 
-function validateVisualValue(value: unknown, depth = 0): void {
-  if (depth > 8) throw new Error("Visual editor payload is too deeply nested.");
-  if (value === null || typeof value === "boolean" || typeof value === "number") return;
-  if (typeof value === "string") {
-    if (value.length > 50_000) throw new Error("Visual editor field is too long.");
-    return;
-  }
-  if (Array.isArray(value)) {
-    if (value.length > 200) throw new Error("Visual editor collection is too large.");
-    value.forEach((item) => validateVisualValue(item, depth + 1));
-    return;
-  }
-  if (typeof value === "object") {
-    for (const [key, item] of Object.entries(value)) {
-      if (["__proto__", "prototype", "constructor"].includes(key)) throw new Error("Invalid visual editor field.");
-      validateVisualValue(item, depth + 1);
+export type VisualSaveState = { status: "idle" | "saved" | "validation" | "conflict" | "error"; message: string; requestId?: string; savedAt?: string; errors?: ValidationIssue[] };
+
+export async function saveVisualEditorAction(_previous: VisualSaveState, form: FormData): Promise<VisualSaveState> {
+  const requestId = crypto.randomUUID();
+  try {
+    const admin = await assertAdmin();
+    requireDatabase();
+    const draftResult = PortfolioDraftSchema.safeParse(visualJson(form, "draft"));
+    const baselineResult = BaselineSchema.safeParse(visualJson(form, "baseline", 200_000));
+    if (!draftResult.success || !baselineResult.success) {
+      const errors = [
+        ...(draftResult.success ? [] : validationIssues(draftResult.error)),
+        ...(baselineResult.success ? [] : validationIssues(baselineResult.error).map((issue) => ({ ...issue, path: `baseline.${issue.path}` }))),
+      ];
+      return { status: "validation", message: "Some fields need attention before saving.", errors, requestId };
     }
-    return;
+
+    const { data, error } = await getDatabase().rpc("save_portfolio_draft", {
+      p_payload: { draft: draftResult.data, baseline: baselineResult.data },
+      p_actor_id: admin.userId || "owner",
+      p_request_id: requestId,
+    });
+    if (error) {
+      if (error.code === "40001" || error.message.includes("EDITOR_CONFLICT")) return { status: "conflict", message: "This content changed in another tab. Your local draft is preserved; reload or compare before retrying.", requestId };
+      if (error.code === "PGRST202" || error.message.includes("save_portfolio_draft")) return { status: "error", message: "The atomic editor migration has not been applied to Supabase yet. Run the reviewed additive schema migration, then retry.", requestId };
+      return { status: "error", message: "The database rejected the save. Nothing was committed.", requestId };
+    }
+
+    revalidatePath("/");
+    revalidatePath("/work");
+    revalidatePath("/writing");
+    draftResult.data.projects.forEach((project) => revalidatePath(`/work/${project.slug}`));
+    draftResult.data.posts.forEach((post) => revalidatePath(`/notes/${post.slug}`));
+    const result = data as { savedAt?: string } | null;
+    return { status: "saved", message: "All changes were saved atomically.", requestId, savedAt: result?.savedAt || new Date().toISOString() };
+  } catch {
+    return { status: "error", message: "The save could not be completed. Your local draft is still available.", requestId };
   }
-  throw new Error("Unsupported visual editor value.");
-}
-
-function pickFields<T extends object, K extends keyof T>(source: T, fields: readonly K[]): Pick<T, K> {
-  return Object.fromEntries(fields.map((field) => [field, source[field]])) as Pick<T, K>;
-}
-
-function changedFields(previous: Record<string, unknown>, next: Record<string, unknown>) {
-  return Object.keys(next).some((key) => JSON.stringify(previous[key]) !== JSON.stringify(next[key]));
-}
-
-export async function saveVisualEditorAction(form: FormData) {
-  await assertAdmin(); requireDatabase();
-  const database = getDatabase();
-  const settings = visualJson(form, "settings") as SiteSettingsData;
-  const projects = visualJson(form, "projects") as PortfolioProject[];
-  const posts = visualJson(form, "posts") as PortfolioPost[];
-  if (!settings || typeof settings !== "object" || !Array.isArray(projects) || !Array.isArray(posts)) throw new Error("Invalid visual editor payload.");
-
-  const now = new Date().toISOString();
-  const { data: previousSettings } = await database.from("SiteSettings").select("*").eq("id", "main").maybeSingle();
-  const nextSettings = pickFields(settings, visualSettingsFields) as Record<string, unknown>;
-  if (!previousSettings || changedFields(previousSettings, nextSettings)) {
-    if (previousSettings) await revision("settings", "main", previousSettings);
-    await fail((await database.from("SiteSettings").upsert({ ...nextSettings, id: "main", createdAt: previousSettings?.createdAt || now, updatedAt: now }, { onConflict: "id" })).error, "Could not save visual settings.");
-  }
-
-  for (const project of projects.slice(0, 50)) {
-    if (!project || typeof project.id !== "string") continue;
-    const { data: previous } = await database.from("Project").select("*").eq("id", project.id).maybeSingle();
-    if (!previous) continue;
-    const next = pickFields(project, visualProjectFields) as Record<string, unknown>;
-    if (!changedFields(previous, next)) continue;
-    const [{ data: metrics }, { data: media }] = await Promise.all([
-      database.from("ProjectMetric").select("*").eq("projectId", project.id),
-      database.from("ProjectMedia").select("*").eq("projectId", project.id),
-    ]);
-    await revision("project", project.id, { project: previous, metrics: metrics || [], media: media || [] });
-    await fail((await database.from("Project").update({ ...next, updatedAt: now }).eq("id", project.id)).error, `Could not save ${project.title}.`);
-  }
-
-  for (const post of posts.slice(0, 100)) {
-    if (!post || typeof post.id !== "string") continue;
-    const { data: previous } = await database.from("Post").select("*").eq("id", post.id).maybeSingle();
-    if (!previous) continue;
-    const next = pickFields(post, visualPostFields) as Record<string, unknown>;
-    if (!changedFields(previous, next)) continue;
-    await revision("post", post.id, previous);
-    await fail((await database.from("Post").update({ ...next, updatedAt: now }).eq("id", post.id)).error, `Could not save ${post.title}.`);
-  }
-
-  revalidatePath("/");
-  revalidatePath("/work");
-  revalidatePath("/writing");
-  redirect("/config/dashboard?saved=visual");
 }
 
 export async function saveSettingsAction(form: FormData) {

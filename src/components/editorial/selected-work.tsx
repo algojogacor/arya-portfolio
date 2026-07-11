@@ -46,7 +46,7 @@ function GenericProjectPlate({ project }: { project: PortfolioProject }) {
 function ProjectVisual({ project }: { project: PortfolioProject }) {
   if (project.coverUrl) {
     return (
-      <figure className="project-cover">
+      <figure className="project-cover" data-editor-entity="project" data-editor-id={project.id} data-editor-field="coverUrl">
         <img className="project-cover-image" src={project.coverUrl} alt={`${project.title} interface`} />
         <figcaption>{project.title} · project view</figcaption>
       </figure>

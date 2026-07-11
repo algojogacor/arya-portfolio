@@ -15,7 +15,7 @@ export function EditorialHero({ settings }: { settings: SiteSettingsData }) {
       <div className="hero-paper-grain" aria-hidden="true" />
       <div className="hero-petals" aria-hidden="true">{Array.from({ length: 8 }).map((_, index) => <span key={index} />)}</div>
       {settings.heroArtworkUrl ? (
-        <img className="hero-sakura hero-sakura-image" src={settings.heroArtworkUrl} alt="" aria-hidden="true" />
+        <img className="hero-sakura hero-sakura-image" src={settings.heroArtworkUrl} alt="" aria-hidden="true" data-editor-entity="settings" data-editor-field="heroArtworkUrl" />
       ) : (
         <SakuraArtwork className="hero-sakura" />
       )}

@@ -33,13 +33,16 @@ After login, `/config/dashboard` opens the public website inside the owner edito
 
 1. Select the homepage, a project case study, or a published note from **Page**.
 2. Choose **Desktop**, **Tablet**, or **Mobile**.
-3. Click any outlined text and type directly in place.
-4. Use **Undo** for the current browser editing operation or **Reset** to discard the visual draft.
-5. Select **Save changes**. The server verifies the owner, creates revision snapshots for changed records, persists the allowlisted fields, and revalidates public routes.
+3. Click any outlined text or image. Its real value appears in the property inspector.
+4. Edit the property, URL, image, visibility, publication state, or entity controls. The preview re-renders from React draft state immediately.
+5. Use **Undo**, **Redo**, field revert, item delete/reorder, entity duplicate/delete, or **Reset all**. These operations change only the draft until cloud save.
+6. Select **Save changes**. The server validates the complete draft and calls one transaction-capable Supabase RPC. A failed validation, conflict, or database operation leaves the cloud state unchanged and preserves the local draft.
 
-Links are disabled inside editing mode so a click cannot accidentally navigate away. Use **Preview website** to test the real navigation in a separate tab. `Ctrl/Cmd + S` triggers the visual save while focus is inside the canvas.
+Links are disabled inside editing mode so a click cannot accidentally navigate away. `Ctrl/Cmd + S` saves, `Ctrl/Cmd + Z` undoes, and `Ctrl/Cmd + Shift + Z` redoes.
 
-The visual save button is disabled when Supabase is not configured. The fallback site remains available for preview.
+Unsaved drafts are copied to local storage after a short delay and restored only when their database version baseline still matches. The editor warns before leaving with unsaved cloud changes.
+
+The visual save button is disabled when Supabase is not configured. Admin loaders never expose bundled fallback records as editable database records.
 
 ## Advanced management
 

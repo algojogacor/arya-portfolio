@@ -4,16 +4,15 @@ import { ConfigHeader } from "@/components/config/config-header";
 import { ProjectReorder } from "@/components/config/project-reorder";
 import { SettingsForm } from "@/components/config/settings-form";
 import { VisualEditor } from "@/components/config/visual-editor";
+import { getAdminPortfolioDraft } from "@/lib/admin-content";
 import { requireAdmin } from "@/lib/auth";
-import { getGuestbookEntries, getPosts, getProjects, getRevisions, getSettings } from "@/lib/content";
+import { getGuestbookEntries, getRevisions } from "@/lib/content";
 import { databaseConfigured } from "@/lib/db";
 
 export default async function ConfigDashboardPage() {
   await requireAdmin();
-  const [settings, projects, posts, revisions, guestbook] = await Promise.all([
-    getSettings(),
-    getProjects({ includeDrafts: true }),
-    getPosts(true),
+  const [content, revisions, guestbook] = await Promise.all([
+    getAdminPortfolioDraft(),
     getRevisions(8),
     getGuestbookEntries({ includePending: true, limit: 40 }),
   ]);
@@ -23,21 +22,21 @@ export default async function ConfigDashboardPage() {
     <main className="config-page">
       <div className="config-shell">
         <ConfigHeader />
-        {!configured ? <div className="config-panel config-database-notice"><h2>Database belum terhubung</h2><p>Halaman publik sedang memakai bundled fallback content. Isi NEXT_PUBLIC_SUPABASE_URL dan SUPABASE_SERVICE_ROLE_KEY, jalankan supabase/schema.sql lalu npm run db:seed, kemudian deploy ulang.</p></div> : null}
+        {!content.ok ? <div className="config-panel config-database-notice"><h2>Admin content unavailable</h2><p>{content.error}</p><p>The public site may still use bundled fallback content, but fallback records are never exposed as editable CMS records.</p></div> : null}
 
-        <VisualEditor settings={settings} projects={projects} posts={posts} configured={configured} />
+        {content.ok ? <VisualEditor key={content.draft.settings.updatedAt || "initial"} initialDraft={content.draft} configured={configured} /> : null}
 
-        <div className="config-management-grid">
+        {content.ok ? <div className="config-management-grid">
           <details className="config-management-section" id="advanced-content">
             <summary><span><small>Advanced content</small>All site settings</span><span aria-hidden="true">＋</span></summary>
-            <div className="config-management-body"><SettingsForm settings={settings} /></div>
+            <div className="config-management-body"><SettingsForm settings={content.draft.settings} /></div>
           </details>
 
           <details className="config-management-section" id="project-management">
             <summary><span><small>Projects</small>Case studies & homepage order</span><span aria-hidden="true">＋</span></summary>
             <div className="config-management-body">
               <div className="config-actions config-management-heading"><p>Edit all project fields, media, publication state, or drag to change the homepage order.</p><Link className="config-button secondary" href="/config/projects/new">Add project</Link></div>
-              <ProjectReorder projects={projects} enabled={configured} />
+              <ProjectReorder projects={content.draft.projects} enabled={configured} />
             </div>
           </details>
 
@@ -46,7 +45,7 @@ export default async function ConfigDashboardPage() {
             <div className="config-management-body">
               <div className="config-actions config-management-heading"><p>Manage Markdown/MDX, covers, categories, tags, dates, reading time, drafts, and publication.</p><Link className="config-button secondary" href="/config/notes/new">Add note</Link></div>
               <div className="config-list">
-                {posts.map((post) => <div className="config-list-row" key={post.id}><div><h3>{post.title}</h3><p>{post.published ? "Published" : "Draft"} · {post.date}</p></div><Link className="config-button secondary" href={`/config/notes/${post.id}`}>Edit</Link></div>)}
+                {content.draft.posts.map((post) => <div className="config-list-row" key={post.id}><div><h3>{post.title}</h3><p>{post.published ? "Published" : "Draft"} · {post.date}</p></div><Link className="config-button secondary" href={`/config/notes/${post.id}`}>Edit</Link></div>)}
               </div>
             </div>
           </details>
@@ -81,7 +80,7 @@ export default async function ConfigDashboardPage() {
               </div>
             </div>
           </details>
-        </div>
+        </div> : null}
       </div>
     </main>
   );
