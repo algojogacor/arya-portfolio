@@ -2,6 +2,7 @@
 
 ## Content
 
+- Added owner-approved KontrakPaham and GriyaLapor case studies with supplied screenshots, live links, and verified descriptions; moved Laras to third and kept WirtzBot private.
 - Restored all biographical and portfolio data from the uploaded original source.
 - Added verified achievements and included the original certificate PDF.
 - Restored education, languages, complete skill groups, Now content, active builds, tools/setup, feedback, and the missing IE Games article.

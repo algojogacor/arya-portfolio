@@ -2,7 +2,7 @@
 
 ## Content integrity
 
-- [ ] Laras remains the lead project.
+- [ ] Featured order is KontrakPaham, GriyaLapor, then Laras; WirtzBot remains private.
 - [ ] No JalaAgent content or route has returned.
 - [ ] No fabricated screenshots, testimonials, metrics, achievements, dates, or outcomes.
 - [ ] New projects and writing are editable through `/config`.

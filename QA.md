@@ -20,7 +20,7 @@
 
 Verified bundled content includes:
 
-- 5 projects, led by Laras, with complete case-study fields
+- 7 retained project records; KontrakPaham, GriyaLapor, and Laras form the featured public sequence while WirtzBot is private
 - 4 homepage signals
 - 3 achievements with certificate links and preview images
 - 6 milestones in chronological order

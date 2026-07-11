@@ -8,7 +8,7 @@ This portfolio represents Arya Rizky Ardhi Pratama. It combines a Japanese Sakur
 
 ## Non-negotiable content rules
 
-- Laras is the lead project.
+- Homepage project order is KontrakPaham first, GriyaLapor second, and Laras third. WirtzBot remains private until the owner explicitly republishes it.
 - JalaAgent is retired and must not return in public content, routes, seed data, or metadata.
 - Preserve all verified personal content already present: projects, skills, journey, education, languages, achievements, certificates, tools, Now, writing, guestbook, and contact links.
 - Never fabricate screenshots, social proof, awards, metrics, dates, client names, or outcomes.

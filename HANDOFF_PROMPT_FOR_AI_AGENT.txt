@@ -9,7 +9,7 @@ Read these files before editing anything:
 
 Core requirements:
 - Preserve the Japanese Sakura ink-wash editorial design and polished typography.
-- Laras is the lead project. JalaAgent is retired and must never return.
+- Preserve the approved homepage order: KontrakPaham, GriyaLapor, then Laras. WirtzBot remains private. JalaAgent is retired and must never return.
 - Preserve every verified item about Arya: projects, skills, journey, education, languages, achievements, certificates, Now, tools, writing, guestbook, and contact links.
 - All important content must remain easy to manage through /config.
 - Use Supabase PostgreSQL, Auth, and Storage as implemented. Runtime access remains server-side. Never expose the secret/service-role key.

@@ -42,7 +42,7 @@ A production-oriented personal portfolio built with Next.js 16, React 19, Supaba
 - Do not create public RLS policies unless the architecture is deliberately changed. Public reads currently happen server-side.
 - Do not run `FORCE_SEED=true` on a customized production database without a verified backup.
 - Do not run `prisma db push` against production casually. Review schema changes first.
-- JalaAgent is retired. Laras is the lead project.
+- JalaAgent is retired. Preserve the approved featured order: KontrakPaham, GriyaLapor, then Laras; keep WirtzBot private.
 - Do not invent achievements, screenshots, testimonials, metrics, or project outcomes.
 
 ## Fast commands

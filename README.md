@@ -9,7 +9,7 @@ A content-rich personal portfolio for Arya Rizky Ardhi Pratama, rebuilt in Next.
 The bundled fallback content includes:
 
 - identity, biography, location, timezone, availability, and social links;
-- five products with full case-study pages, led by Laras;
+- seven retained project records with KontrakPaham, GriyaLapor, and Laras as the public featured sequence; WirtzBot remains a private draft;
 - four portfolio signals: active projects, Laras verticals, RAG vectors, and competition placements;
 - three verified competition achievements with a downloadable certificate bundle;
 - six journey milestones;
