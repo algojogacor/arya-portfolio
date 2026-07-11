@@ -2058,6 +2058,17 @@ body {
 .visual-property-inspector .media-uploader { margin-top: 14px; }
 .visual-entity-inspector { display: grid; gap: 11px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
 .visual-entity-inspector > p { margin: 0 0 2px; }
+.visual-entity-inspector > summary { cursor: pointer; font-family: var(--display); font-size: 22px; }
+.visual-array-editor { border: 1px solid var(--line); background: rgba(255,255,255,.26); }
+.visual-array-editor > summary { display: flex; justify-content: space-between; gap: 10px; padding: 10px; cursor: pointer; font: 9px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.visual-array-editor > summary span { color: var(--sakura-deep); }
+.visual-array-editor > div { display: grid; gap: 7px; padding: 10px; border-top: 1px solid var(--line); }
+.visual-array-row { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 5px; }
+.visual-array-row.is-pair { grid-template-columns: minmax(0,1fr) minmax(0,1fr) auto; }
+.visual-array-row input, .visual-media-row input { min-width: 0; width: 100%; border: 1px solid rgba(23,23,23,.22); background: rgba(255,255,255,.55); padding: 7px; }
+.visual-array-row > button, .visual-media-row > button { border: 1px solid #7c2031; background: transparent; color: #7c2031; cursor: pointer; }
+.visual-media-row { display: grid; gap: 5px; padding-bottom: 9px; border-bottom: 1px solid var(--line); }
+.visual-media-row > button { padding: 7px; }
 .visual-inspector-actions { display: grid; gap: 8px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
 .editor-preview-root { min-height: 100svh; }
 .editor-preview-root [data-editor-field] { outline: 1px dashed transparent; outline-offset: 4px; cursor: pointer !important; transition: outline-color .15s ease, background .15s ease; }

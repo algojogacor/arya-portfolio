@@ -116,9 +116,11 @@ function ProjectDraftPreview({ project }: { project: PortfolioProject }) {
     <article className="article-body shell">
       {project.coverUrl ? <figure className="case-media" data-editor-entity="project" data-editor-id={project.id} data-editor-field="coverUrl"><img src={project.coverUrl} alt={`${project.title} project cover`} /></figure> : null}
       {project.slug === "laras" ? <section className="case-system-feature"><div><p className="section-index">System map</p><h2>One profile, five substantial workflows.</h2></div><LarasSystemDiagram /></section> : null}
+      {project.metrics.length ? <div className="case-metrics">{project.metrics.map((metric, index) => <div className="case-metric" key={index}><strong data-editor-entity="project" data-editor-id={project.id} data-editor-field={`metrics.${index}.value`}>{metric.value}</strong><span data-editor-entity="project" data-editor-id={project.id} data-editor-field={`metrics.${index}.label`}>{metric.label}</span></div>)}</div> : null}
       <div className="case-grid"><aside className="case-toc">{sections.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}</aside><div className="case-content">
         {sections.map(([id, label, body], index) => <section id={id} key={id}><div className="case-section-number">{String(index + 1).padStart(2, "0")}</div><h2>{label}</h2><p data-editor-entity="project" data-editor-id={project.id} data-editor-field={id}>{body}</p></section>)}
         <section className="case-feature-ledger"><div className="case-section-number">08</div><h2>Defining features</h2><ol>{project.features.map((feature, index) => <li key={`${feature}-${index}`}><span>{String(index + 1).padStart(2, "0")}</span><span data-editor-entity="project" data-editor-id={project.id} data-editor-field={`features.${index}`}>{feature}</span></li>)}</ol></section>
+        {project.media.map((media, index) => <figure className="case-media" key={index} data-editor-entity="project" data-editor-id={project.id} data-editor-field={`media.${index}.url`}><img src={media.url} alt={media.alt} /><figcaption data-editor-entity="project" data-editor-id={project.id} data-editor-field={`media.${index}.caption`}>{media.caption || media.alt}</figcaption></figure>)}
       </div></div>
     </article>
   </main>;

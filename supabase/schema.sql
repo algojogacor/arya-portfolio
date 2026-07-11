@@ -328,6 +328,7 @@ $$;
 
 revoke all on function public.save_portfolio_draft(jsonb, text, text) from public;
 grant execute on function public.save_portfolio_draft(jsonb, text, text) to service_role;
+notify pgrst, 'reload schema';
 
 alter table public."SiteSettings" enable row level security;
 alter table public."Project" enable row level security;
