@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { ADMIN_WORKSPACES, updateAtPath } from "./visual-editor-model";
+import { ADMIN_WORKSPACES, signalIndexFromPath, updateAtPath } from "./visual-editor-model";
 
 test("updateAtPath updates a nested visual field without mutating the source", () => {
   const source = {
@@ -20,4 +20,11 @@ test("visual editor keeps every legacy dashboard workspace available", () => {
     ADMIN_WORKSPACES.map((workspace) => workspace.id),
     ["settings", "projects", "notes", "guestbook", "revisions"],
   );
+});
+
+test("signalIndexFromPath detects the selected homepage signal row", () => {
+  assert.equal(signalIndexFromPath("signals.0.value"), 0);
+  assert.equal(signalIndexFromPath("signals.12.detail"), 12);
+  assert.equal(signalIndexFromPath("heroTitle"), null);
+  assert.equal(signalIndexFromPath("signal.1.value"), null);
 });

@@ -37,3 +37,10 @@ export function updateAtPath<T extends JsonRecord>(source: T, path: string, valu
 
   return clone;
 }
+
+export function signalIndexFromPath(path: string): number | null {
+  const match = /^signals\.(\d+)(?:\.|$)/.exec(path);
+  if (!match) return null;
+  const index = Number(match[1]);
+  return Number.isInteger(index) ? index : null;
+}

@@ -5,10 +5,10 @@ import { useActionState, useEffect, useMemo, useReducer, useRef, useState } from
 import { useRouter } from "next/navigation";
 import { saveVisualEditorAction, type VisualSaveState } from "@/app/config/actions";
 import { MediaUploader } from "@/components/config/media-uploader";
-import { ADMIN_WORKSPACES, type AdminWorkspaceId } from "@/components/config/visual-editor-model";
+import { ADMIN_WORKSPACES, signalIndexFromPath, type AdminWorkspaceId } from "@/components/config/visual-editor-model";
 import { appendDraftItem, createHistory, editorHistoryReducer, getDraftValue, moveDraftItem, removeDraftItem, updateDraftField } from "@/lib/editor/draft-model";
 import type { EditorPreviewMessage, EditorTarget, PortfolioDraft, PreviewPage } from "@/lib/editor/types";
-import type { PortfolioPost, PortfolioProject } from "@/lib/portfolio-data";
+import type { PortfolioPost, PortfolioProject, PortfolioSignal } from "@/lib/portfolio-data";
 
 type Device = "desktop" | "tablet" | "mobile";
 type LocalStatus = "saved" | "unsaved" | "local" | "restored";
@@ -248,6 +248,7 @@ function PropertyInspector({ draft, baseline, selected, onChange, onChangeTarget
   const changed = JSON.stringify(value) !== JSON.stringify(baselineValue);
   const itemTarget = selected ? collectionItemTarget(selected) : null;
   const field = selected?.path || "";
+  const selectedSignalIndex = selected?.entity === "settings" ? signalIndexFromPath(field) : null;
   const isImage = /(?:imageUrl|coverUrl|heroArtworkUrl|profileImageUrl)$/i.test(field);
   const isLong = typeof value === "string" && (value.length > 90 || /(?:Body|summary|description|statement|context|problem|constraints|architecture|decisions|outcome|learnings|excerpt)$/i.test(field));
 
@@ -259,6 +260,7 @@ function PropertyInspector({ draft, baseline, selected, onChange, onChangeTarget
     {selected && typeof value === "string" ? <div className="config-field"><label htmlFor="visual-field-value">{isImage ? "Image URL" : "Content"}</label>{isLong ? <textarea id="visual-field-value" rows={8} value={value} onChange={(event) => onChange(event.target.value)} /> : <input id="visual-field-value" type={field === "email" ? "email" : field.toLowerCase().includes("url") ? "url" : "text"} value={value} onChange={(event) => onChange(event.target.value)} />}</div> : null}
     {selected && isImage ? <MediaUploader onUploaded={onUpload} defaultFolder={selected.entity === "post" ? "notes" : selected.entity === "project" ? "projects" : "profile"} /> : null}
     {selected && Array.isArray(value) ? <p className="config-help">This collection contains {value.length} items. Select an item in the preview or use advanced management.</p> : null}
+    {selectedSignalIndex !== null ? <SelectedSignalInspector signals={draft.settings.signals} index={selectedSignalIndex} onChange={(signals) => onChangeTarget({ entity: "settings", path: "signals" }, signals)} /> : null}
     {selected?.entity === "settings" ? <SettingsEntityInspector draft={draft} onChange={onChangeTarget} /> : null}
     {selected?.entity === "project" ? <ProjectEntityInspector draft={draft} target={selected} onChange={onChangeTarget} /> : null}
     {selected?.entity === "post" ? <PostEntityInspector draft={draft} target={selected} onChange={onChangeTarget} /> : null}
@@ -274,7 +276,27 @@ function PropertyInspector({ draft, baseline, selected, onChange, onChangeTarget
 function SettingsEntityInspector({ draft, onChange }: { draft: PortfolioDraft; onChange: (target: EditorTarget, value: unknown) => void }) {
   const settings = draft.settings;
   const change = (path: string, value: unknown) => onChange({ entity: "settings", path }, value);
-  return <details className="visual-entity-inspector" open><summary>Site, links & SEO</summary><InspectorInput label="Full name" value={settings.name} onChange={(value) => change("name", value)} /><InspectorInput label="Email" value={settings.email} type="email" onChange={(value) => change("email", value)} /><InspectorInput label="Hero artwork URL" value={settings.heroArtworkUrl || ""} onChange={(value) => change("heroArtworkUrl", value || null)} /><InspectorInput label="Profile image URL" value={settings.profileImageUrl || ""} onChange={(value) => change("profileImageUrl", value || null)} /><InspectorInput label="GitHub URL" value={settings.githubUrl || ""} onChange={(value) => change("githubUrl", value || null)} /><InspectorInput label="LinkedIn URL" value={settings.linkedinUrl || ""} onChange={(value) => change("linkedinUrl", value || null)} /><InspectorInput label="Instagram URL" value={settings.instagramUrl || ""} onChange={(value) => change("instagramUrl", value || null)} /><InspectorInput label="Resume URL" value={settings.resumeUrl || ""} onChange={(value) => change("resumeUrl", value || null)} /><InspectorInput label="Certificate bundle URL" value={settings.certificateBundleUrl || ""} onChange={(value) => change("certificateBundleUrl", value || null)} /><InspectorInput label="SEO title" value={settings.seoTitle} onChange={(value) => change("seoTitle", value)} /><InspectorTextarea label="SEO description" value={settings.seoDescription} onChange={(value) => change("seoDescription", value)} /><label className="config-check"><input type="checkbox" checked={settings.guestbookEnabled} onChange={(event) => change("guestbookEnabled", event.target.checked)} /><span>Guestbook visible</span></label></details>;
+  return (
+    <details className="visual-entity-inspector" open>
+      <summary>Site, links & SEO</summary>
+      <InspectorInput label="Full name" value={settings.name} onChange={(value) => change("name", value)} />
+      <InspectorInput label="Email" value={settings.email} type="email" onChange={(value) => change("email", value)} />
+      <InspectorInput label="Hero artwork URL" value={settings.heroArtworkUrl || ""} onChange={(value) => change("heroArtworkUrl", value || null)} />
+      <InspectorInput label="Profile image URL" value={settings.profileImageUrl || ""} onChange={(value) => change("profileImageUrl", value || null)} />
+      <SignalListEditor items={settings.signals} onChange={(signals) => change("signals", signals)} />
+      <InspectorInput label="GitHub URL" value={settings.githubUrl || ""} onChange={(value) => change("githubUrl", value || null)} />
+      <InspectorInput label="LinkedIn URL" value={settings.linkedinUrl || ""} onChange={(value) => change("linkedinUrl", value || null)} />
+      <InspectorInput label="Instagram URL" value={settings.instagramUrl || ""} onChange={(value) => change("instagramUrl", value || null)} />
+      <InspectorInput label="Resume URL" value={settings.resumeUrl || ""} onChange={(value) => change("resumeUrl", value || null)} />
+      <InspectorInput label="Certificate bundle URL" value={settings.certificateBundleUrl || ""} onChange={(value) => change("certificateBundleUrl", value || null)} />
+      <InspectorInput label="SEO title" value={settings.seoTitle} onChange={(value) => change("seoTitle", value)} />
+      <InspectorTextarea label="SEO description" value={settings.seoDescription} onChange={(value) => change("seoDescription", value)} />
+      <label className="config-check">
+        <input type="checkbox" checked={settings.guestbookEnabled} onChange={(event) => change("guestbookEnabled", event.target.checked)} />
+        <span>Guestbook visible</span>
+      </label>
+    </details>
+  );
 }
 
 function ProjectEntityInspector({ draft, target, onChange }: { draft: PortfolioDraft; target: EditorTarget; onChange: (target: EditorTarget, value: unknown) => void }) {
@@ -307,6 +329,47 @@ function StringListEditor({ label, items, onChange }: { label: string; items: st
 
 function PairListEditor({ label, items, first, second, onChange }: { label: string; items: { label: string; value: string }[]; first: "label"; second: "value"; onChange: (items: { label: string; value: string }[]) => void }) {
   return <details className="visual-array-editor"><summary>{label} <span>{items.length}</span></summary><div>{items.map((item, index) => <div className="visual-array-row is-pair" key={index}><input aria-label={`${label} ${first}`} value={item[first]} onChange={(event) => onChange(items.map((value, itemIndex) => itemIndex === index ? { ...value, [first]: event.target.value } : value))} /><input aria-label={`${label} ${second}`} value={item[second]} onChange={(event) => onChange(items.map((value, itemIndex) => itemIndex === index ? { ...value, [second]: event.target.value } : value))} /><button type="button" onClick={() => onChange(items.filter((_, itemIndex) => itemIndex !== index))} aria-label={`Delete ${label} item`}>×</button></div>)}<button className="config-button secondary" type="button" onClick={() => onChange([...items, { label: "New metric", value: "Value" }])}>Add metric</button></div></details>;
+}
+
+function SelectedSignalInspector({ signals, index, onChange }: { signals: PortfolioSignal[]; index: number; onChange: (items: PortfolioSignal[]) => void }) {
+  const signal = signals[index];
+  if (!signal) return null;
+
+  function update(patch: Partial<PortfolioSignal>) {
+    onChange(signals.map((item, itemIndex) => (itemIndex === index ? { ...item, ...patch } : item)));
+  }
+
+  return (
+    <div className="visual-entity-inspector">
+      <p className="section-index">Selected homepage signal</p>
+      <InspectorInput label="Number / value" value={signal.value} onChange={(value) => update({ value })} />
+      <InspectorInput label="Title / label" value={signal.label} onChange={(label) => update({ label })} />
+      <InspectorTextarea label="Description" value={signal.detail} onChange={(detail) => update({ detail })} />
+    </div>
+  );
+}
+
+function SignalListEditor({ items, onChange }: { items: PortfolioSignal[]; onChange: (items: PortfolioSignal[]) => void }) {
+  function update(index: number, patch: Partial<PortfolioSignal>) {
+    onChange(items.map((item, itemIndex) => (itemIndex === index ? { ...item, ...patch } : item)));
+  }
+
+  return (
+    <details className="visual-array-editor" open>
+      <summary>Homepage signals <span>{items.length}</span></summary>
+      <div>
+        {items.map((item, index) => (
+          <div className="visual-signal-row" key={index}>
+            <input aria-label={`Signal ${index + 1} value`} value={item.value} onChange={(event) => update(index, { value: event.target.value })} />
+            <input aria-label={`Signal ${index + 1} label`} value={item.label} onChange={(event) => update(index, { label: event.target.value })} />
+            <textarea aria-label={`Signal ${index + 1} detail`} rows={3} value={item.detail} onChange={(event) => update(index, { detail: event.target.value })} />
+            <button type="button" onClick={() => onChange(items.filter((_, itemIndex) => itemIndex !== index))}>Delete signal</button>
+          </div>
+        ))}
+        <button className="config-button secondary" type="button" onClick={() => onChange([...items, { value: "00", label: "New signal", detail: "Describe this signal." }])}>Add signal</button>
+      </div>
+    </details>
+  );
 }
 
 function MediaListEditor({ items, onChange }: { items: { url: string; alt: string; caption?: string | null }[]; onChange: (items: { url: string; alt: string; caption?: string | null }[]) => void }) {

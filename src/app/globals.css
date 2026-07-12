@@ -2065,8 +2065,11 @@ body {
 .visual-array-editor > div { display: grid; gap: 7px; padding: 10px; border-top: 1px solid var(--line); }
 .visual-array-row { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 5px; }
 .visual-array-row.is-pair { grid-template-columns: minmax(0,1fr) minmax(0,1fr) auto; }
-.visual-array-row input, .visual-media-row input { min-width: 0; width: 100%; border: 1px solid rgba(23,23,23,.22); background: rgba(255,255,255,.55); padding: 7px; }
-.visual-array-row > button, .visual-media-row > button { border: 1px solid #7c2031; background: transparent; color: #7c2031; cursor: pointer; }
+.visual-array-row input, .visual-media-row input, .visual-signal-row input, .visual-signal-row textarea { min-width: 0; width: 100%; border: 1px solid rgba(23,23,23,.22); background: rgba(255,255,255,.55); padding: 7px; }
+.visual-array-row > button, .visual-media-row > button, .visual-signal-row > button { border: 1px solid #7c2031; background: transparent; color: #7c2031; cursor: pointer; }
+.visual-signal-row { display: grid; grid-template-columns: minmax(82px,.55fr) minmax(0,1fr); gap: 6px; padding-bottom: 9px; border-bottom: 1px solid var(--line); }
+.visual-signal-row textarea { grid-column: 1 / -1; min-height: 74px; resize: vertical; }
+.visual-signal-row > button { grid-column: 1 / -1; padding: 8px; }
 .visual-media-row { display: grid; gap: 5px; padding-bottom: 9px; border-bottom: 1px solid var(--line); }
 .visual-media-row > button { padding: 7px; }
 .visual-inspector-actions { display: grid; gap: 8px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
