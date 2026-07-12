@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { ADMIN_WORKSPACES, signalIndexFromPath, updateAtPath } from "./visual-editor-model";
+import { ADMIN_WORKSPACES, SETTINGS_COLLECTION_PRESETS, signalIndexFromPath, updateAtPath } from "./visual-editor-model";
 
 test("updateAtPath updates a nested visual field without mutating the source", () => {
   const source = {
@@ -27,4 +27,14 @@ test("signalIndexFromPath detects the selected homepage signal row", () => {
   assert.equal(signalIndexFromPath("signals.12.detail"), 12);
   assert.equal(signalIndexFromPath("heroTitle"), null);
   assert.equal(signalIndexFromPath("signal.1.value"), null);
+});
+
+test("lifecycle collections can be added from the editor navigator", () => {
+  const presets = Object.fromEntries(SETTINGS_COLLECTION_PRESETS.map((preset) => [preset.path, preset]));
+
+  assert.equal(presets.achievements.selectField, "title");
+  assert.equal(presets.experience.selectField, "role");
+  assert.equal(presets.milestones.selectField, "title");
+  assert.equal(presets.education.selectField, "title");
+  assert.equal(presets.languages.selectField, "name");
 });

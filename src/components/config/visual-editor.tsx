@@ -5,7 +5,7 @@ import { useActionState, useEffect, useMemo, useReducer, useRef, useState } from
 import { useRouter } from "next/navigation";
 import { saveVisualEditorAction, type VisualSaveState } from "@/app/config/actions";
 import { MediaUploader } from "@/components/config/media-uploader";
-import { ADMIN_WORKSPACES, signalIndexFromPath, type AdminWorkspaceId } from "@/components/config/visual-editor-model";
+import { ADMIN_WORKSPACES, SETTINGS_COLLECTION_PRESETS, signalIndexFromPath, type AdminWorkspaceId, type SettingsCollectionPreset } from "@/components/config/visual-editor-model";
 import { appendDraftItem, createHistory, editorHistoryReducer, getDraftValue, moveDraftItem, removeDraftItem, updateDraftField } from "@/lib/editor/draft-model";
 import type { EditorPreviewMessage, EditorTarget, PortfolioDraft, PreviewPage } from "@/lib/editor/types";
 import type { PortfolioPost, PortfolioProject, PortfolioSignal } from "@/lib/portfolio-data";
@@ -16,22 +16,6 @@ type LocalStatus = "saved" | "unsaved" | "local" | "restored";
 const deviceLabels: Record<Device, string> = { desktop: "Desktop", tablet: "Tablet", mobile: "Mobile" };
 const LOCAL_DRAFT_KEY = "sakura-portfolio-editor-draft-v2";
 const initialVisualSaveState: VisualSaveState = { status: "idle", message: "" };
-const collectionPresets = [
-  { path: "skills", label: "Skill", value: "New skill" },
-  { path: "experience", label: "Experience", value: { role: "New role", organization: "Organization", period: "Period" } },
-  { path: "signals", label: "Signal", value: { value: "00", label: "New signal", detail: "Describe this signal." } },
-  { path: "achievements", label: "Achievement", value: { title: "New achievement", event: "", organizer: "", result: "Result", date: "", description: "", certificateUrl: null, imageUrl: null } },
-  { path: "milestones", label: "Milestone", value: { period: "Year", title: "New milestone", description: "", tags: [] } },
-  { path: "education", label: "Education", value: { year: "Year", title: "Institution", subtitle: "Program", description: "", current: false } },
-  { path: "languages", label: "Language", value: { name: "Language", level: "Level" } },
-  { path: "skillCategories", label: "Skill category", value: { title: "New category", skills: [] } },
-  { path: "currentBuilding", label: "Current build", value: { name: "New project", description: "", status: "Draft", tech: [] } },
-  { path: "nowFocus", label: "Focus item", value: { label: "New focus", detail: "" } },
-  { path: "nowVibe", label: "Context item", value: { label: "New context", detail: "" } },
-  { path: "toolCategories", label: "Tool category", value: { title: "New tool category", tools: [] } },
-  { path: "testimonials", label: "Feedback", value: { quote: "", author: "Author", role: "Role", visible: false } },
-] as const;
-
 export function VisualEditor({ initialDraft, configured }: { initialDraft: PortfolioDraft; configured: boolean }) {
   const router = useRouter();
   const frameRef = useRef<HTMLIFrameElement>(null);
@@ -214,7 +198,11 @@ export function VisualEditor({ initialDraft, configured }: { initialDraft: Portf
       <div className="visual-editor-body">
         <aside className="visual-editor-sidebar" aria-label="Editor navigator">
           <nav>{ADMIN_WORKSPACES.map((item) => <button type="button" className={workspace === item.id ? "is-active" : ""} onClick={() => setWorkspace(item.id)} key={item.id}><span>{item.label}</span><span aria-hidden="true">↘</span></button>)}</nav>
-          {workspace === "settings" ? <CollectionNavigator draft={draft} onAdd={(path, value) => commit(appendDraftItem(draft, { entity: "settings", path }, structuredClone(value)), `Add ${path} item`)} /> : null}
+          {workspace === "settings" ? <CollectionNavigator draft={draft} onAdd={(preset) => {
+            const index = (getDraftValue(draft, { entity: "settings", path: preset.path }) as unknown[]).length;
+            commit(appendDraftItem(draft, { entity: "settings", path: preset.path }, structuredClone(preset.value)), `Add ${preset.path} item`);
+            setSelected({ entity: "settings", path: `${preset.path}.${index}${preset.selectField ? `.${preset.selectField}` : ""}` });
+          }} /> : null}
           {workspace === "projects" ? <EntityNavigator title="Projects" rows={draft.projects} onAdd={addProject} onSelect={(id) => { setPage({ type: "project", id }); setSelected({ entity: "project", entityId: id, path: "title" }); }} /> : null}
           {workspace === "notes" ? <EntityNavigator title="Notes" rows={draft.posts} onAdd={addPost} onSelect={(id) => { setPage({ type: "post", id }); setSelected({ entity: "post", entityId: id, path: "title" }); }} /> : null}
           <div className="visual-editor-context"><strong>Draft workflow</strong><p>Click an outlined element in the preview, then edit it in the inspector. Every change re-renders the real React component immediately.</p><Link href="#advanced-content">Advanced management ↓</Link></div>
@@ -380,8 +368,8 @@ function EntityNavigator({ title, rows, onSelect, onAdd }: { title: string; rows
   return <div className="visual-entity-list"><div className="visual-entity-list-heading"><p className="section-index">{title}</p><button type="button" onClick={onAdd}>Add</button></div>{rows.map((row) => <button type="button" onClick={() => onSelect(row.id)} key={row.id}><span>{row.title}</span><small>{row.published ? "Published" : "Draft"}</small></button>)}</div>;
 }
 
-function CollectionNavigator({ draft, onAdd }: { draft: PortfolioDraft; onAdd: (path: string, value: unknown) => void }) {
-  return <div className="visual-collection-list"><p className="section-index">Add content</p>{collectionPresets.map((preset) => <button type="button" onClick={() => onAdd(preset.path, preset.value)} key={preset.path}><span>{preset.label}</span><small>{(getDraftValue(draft, { entity: "settings", path: preset.path }) as unknown[]).length}</small></button>)}</div>;
+function CollectionNavigator({ draft, onAdd }: { draft: PortfolioDraft; onAdd: (preset: SettingsCollectionPreset) => void }) {
+  return <div className="visual-collection-list"><p className="section-index">Add content</p>{SETTINGS_COLLECTION_PRESETS.map((preset) => <button type="button" onClick={() => onAdd(preset)} key={preset.path}><span>{preset.label}</span><small>{(getDraftValue(draft, { entity: "settings", path: preset.path }) as unknown[]).length}</small></button>)}<p className="config-help">New items are selected automatically. Edit them in Detail, then use Delete item or Move item in the same panel.</p></div>;
 }
 
 function baselineVersion(draft: PortfolioDraft) {

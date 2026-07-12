@@ -8,6 +8,24 @@ export const ADMIN_WORKSPACES = [
 
 export type AdminWorkspaceId = (typeof ADMIN_WORKSPACES)[number]["id"];
 
+export const SETTINGS_COLLECTION_PRESETS = [
+  { path: "skills", label: "Add skill", selectField: "", value: "New skill" },
+  { path: "experience", label: "Add experience", selectField: "role", value: { role: "New role", organization: "Organization", period: "Period" } },
+  { path: "signals", label: "Add signal", selectField: "label", value: { value: "00", label: "New signal", detail: "Describe this signal." } },
+  { path: "achievements", label: "Add achievement", selectField: "title", value: { title: "New achievement", event: "", organizer: "", result: "Result", date: "", description: "", certificateUrl: null, imageUrl: null } },
+  { path: "milestones", label: "Add milestone", selectField: "title", value: { period: "Year", title: "New milestone", description: "", tags: [] } },
+  { path: "education", label: "Add education", selectField: "title", value: { year: "Year", title: "Institution", subtitle: "Program", description: "", current: false } },
+  { path: "languages", label: "Add language", selectField: "name", value: { name: "Language", level: "Level" } },
+  { path: "skillCategories", label: "Add skill category", selectField: "title", value: { title: "New category", skills: [] } },
+  { path: "currentBuilding", label: "Add current build", selectField: "name", value: { name: "New project", description: "", status: "Draft", tech: [] } },
+  { path: "nowFocus", label: "Add focus item", selectField: "label", value: { label: "New focus", detail: "" } },
+  { path: "nowVibe", label: "Add context item", selectField: "label", value: { label: "New context", detail: "" } },
+  { path: "toolCategories", label: "Add tool category", selectField: "title", value: { title: "New tool category", tools: [] } },
+  { path: "testimonials", label: "Add feedback", selectField: "author", value: { quote: "", author: "Author", role: "Role", visible: false } },
+] as const;
+
+export type SettingsCollectionPreset = (typeof SETTINGS_COLLECTION_PRESETS)[number];
+
 type JsonRecord = Record<string, unknown>;
 
 export function updateAtPath<T extends JsonRecord>(source: T, path: string, value: string): T {
