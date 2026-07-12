@@ -1,6 +1,6 @@
 import { databaseConfigured, getDatabase } from "@/lib/db";
 import type { PortfolioDraft } from "@/lib/editor/types";
-import type { PortfolioPost, PortfolioProject, SiteSettingsData } from "@/lib/portfolio-data";
+import { fallbackSettings, type PortfolioPost, type PortfolioProject, type SiteSettingsData } from "@/lib/portfolio-data";
 
 export type AdminContentResult =
   | { ok: true; draft: PortfolioDraft }
@@ -8,6 +8,24 @@ export type AdminContentResult =
 
 function strings(value: unknown): string[] {
   return Array.isArray(value) ? value.filter((item): item is string => typeof item === "string") : [];
+}
+
+function copyValue(settings: Record<string, unknown>, field: keyof SiteSettingsData) {
+  const value = settings[field];
+  return typeof value === "string" ? value : fallbackSettings[field];
+}
+
+export function normalizeEditorSettings(settings: Record<string, unknown>) {
+  return {
+    ...settings,
+    profileSectionEyebrow: copyValue(settings, "profileSectionEyebrow"),
+    profileSectionTitle: copyValue(settings, "profileSectionTitle"),
+    profileSectionDescription: copyValue(settings, "profileSectionDescription"),
+    profileKicker: copyValue(settings, "profileKicker"),
+    labSectionEyebrow: copyValue(settings, "labSectionEyebrow"),
+    labSectionTitle: copyValue(settings, "labSectionTitle"),
+    labSectionDescription: copyValue(settings, "labSectionDescription"),
+  } as SiteSettingsData & { updatedAt?: string };
 }
 
 export async function getAdminPortfolioDraft(): Promise<AdminContentResult> {
@@ -36,7 +54,7 @@ export async function getAdminPortfolioDraft(): Promise<AdminContentResult> {
     return {
       ok: true,
       draft: {
-        settings: settings as SiteSettingsData & { updatedAt?: string },
+        settings: normalizeEditorSettings(settings),
         projects: projectRows.map((project) => ({
           ...project,
           stack: strings(project.stack),
