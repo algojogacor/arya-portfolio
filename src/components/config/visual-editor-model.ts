@@ -26,6 +26,10 @@ export const SETTINGS_COLLECTION_PRESETS = [
 
 export type SettingsCollectionPreset = (typeof SETTINGS_COLLECTION_PRESETS)[number];
 
+export function collectionRowKey(collection: string, index: number) {
+  return `${collection}:${index}`;
+}
+
 type JsonRecord = Record<string, unknown>;
 
 export function updateAtPath<T extends JsonRecord>(source: T, path: string, value: string): T {

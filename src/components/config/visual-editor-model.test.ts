@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { ADMIN_WORKSPACES, SETTINGS_COLLECTION_PRESETS, signalIndexFromPath, updateAtPath } from "./visual-editor-model";
+import { ADMIN_WORKSPACES, SETTINGS_COLLECTION_PRESETS, collectionRowKey, signalIndexFromPath, updateAtPath } from "./visual-editor-model";
 
 test("updateAtPath updates a nested visual field without mutating the source", () => {
   const source = {
@@ -37,4 +37,9 @@ test("lifecycle collections can be added from the editor navigator", () => {
   assert.equal(presets.milestones.selectField, "title");
   assert.equal(presets.education.selectField, "title");
   assert.equal(presets.languages.selectField, "name");
+});
+
+test("collection keys remain unique when newly added rows share placeholder copy", () => {
+  const keys = [collectionRowKey("education", 0), collectionRowKey("education", 1)];
+  assert.equal(new Set(keys).size, 2);
 });
