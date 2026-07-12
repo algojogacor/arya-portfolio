@@ -4,6 +4,7 @@ import { HeroAtmosphere } from "@/components/editorial/hero-atmosphere";
 import type { SiteSettingsData } from "@/lib/portfolio-data";
 
 export function EditorialHero({ settings }: { settings: SiteSettingsData }) {
+  const petalCount = 18;
   const nameParts = settings.name.trim().split(/\s+/);
   const subtitleName = nameParts[0]?.toLocaleUpperCase() === settings.heroTitle.trim().toLocaleUpperCase()
     ? nameParts.slice(1).join(" ")
@@ -13,7 +14,7 @@ export function EditorialHero({ settings }: { settings: SiteSettingsData }) {
     <section id="home" className="hero-section">
       <HeroAtmosphere />
       <div className="hero-paper-grain" aria-hidden="true" />
-      <div className="hero-petals" aria-hidden="true">{Array.from({ length: 8 }).map((_, index) => <span key={index} />)}</div>
+      <div className="hero-petals" aria-hidden="true">{Array.from({ length: petalCount }).map((_, index) => <span key={index} />)}</div>
       {settings.heroArtworkUrl ? (
         <img className="hero-sakura hero-sakura-image" src={settings.heroArtworkUrl} alt="" aria-hidden="true" data-editor-entity="settings" data-editor-field="heroArtworkUrl" />
       ) : (
