@@ -1,10 +1,33 @@
+import type { CSSProperties } from "react";
 import { SakuraArtwork, SakuraSeal } from "@/components/editorial/sakura-artwork";
 import { Reveal } from "@/components/editorial/reveal";
 import { HeroAtmosphere } from "@/components/editorial/hero-atmosphere";
 import type { SiteSettingsData } from "@/lib/portfolio-data";
 
+type PetalStyle = CSSProperties & {
+  "--petal-delay": string;
+  "--petal-duration": string;
+  "--petal-height": string;
+  "--petal-left": string;
+  "--petal-opacity": string;
+  "--petal-rotate": string;
+  "--petal-width": string;
+};
+
 export function EditorialHero({ settings }: { settings: SiteSettingsData }) {
-  const petalCount = 18;
+  const petalCount = 50;
+  const petalStyles = Array.from({ length: petalCount }, (_, index): PetalStyle => {
+    const width = 6 + ((index * 5) % 5);
+    return {
+      "--petal-delay": `-${(index * 5) % 23}s`,
+      "--petal-duration": `${15 + ((index * 7) % 9)}s`,
+      "--petal-height": `${width + 4 + ((index * 3) % 3)}px`,
+      "--petal-left": `${2 + ((index * 37) % 96)}%`,
+      "--petal-opacity": `${(0.26 + (((index * 11) % 30) / 100)).toFixed(2)}`,
+      "--petal-rotate": `${(index * 29) % 180}deg`,
+      "--petal-width": `${width}px`,
+    };
+  });
   const nameParts = settings.name.trim().split(/\s+/);
   const subtitleName = nameParts[0]?.toLocaleUpperCase() === settings.heroTitle.trim().toLocaleUpperCase()
     ? nameParts.slice(1).join(" ")
@@ -14,7 +37,7 @@ export function EditorialHero({ settings }: { settings: SiteSettingsData }) {
     <section id="home" className="hero-section">
       <HeroAtmosphere />
       <div className="hero-paper-grain" aria-hidden="true" />
-      <div className="hero-petals" aria-hidden="true">{Array.from({ length: petalCount }).map((_, index) => <span key={index} />)}</div>
+      <div className="hero-petals" aria-hidden="true">{petalStyles.map((style, index) => <span key={index} style={style} />)}</div>
       {settings.heroArtworkUrl ? (
         <img className="hero-sakura hero-sakura-image" src={settings.heroArtworkUrl} alt="" aria-hidden="true" data-editor-entity="settings" data-editor-field="heroArtworkUrl" />
       ) : (

@@ -782,25 +782,20 @@ main { overflow: clip; }
 }
 
 .hero-petals { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
-.hero-petals span { position: absolute; top: -8%; width: 9px; height: 14px; border-radius: 70% 30% 70% 30%; background: rgba(201,103,125,.55); filter: blur(.1px); animation: petal-drift 13s linear infinite; }
-.hero-petals span:nth-child(1) { left: 12%; animation-delay: -2s; animation-duration: 15s; transform: rotate(25deg); }
-.hero-petals span:nth-child(2) { left: 27%; animation-delay: -9s; animation-duration: 18s; opacity: .5; }
-.hero-petals span:nth-child(3) { left: 41%; animation-delay: -5s; animation-duration: 14s; width: 7px; height: 11px; }
-.hero-petals span:nth-child(4) { left: 56%; animation-delay: -12s; animation-duration: 19s; opacity: .4; }
-.hero-petals span:nth-child(5) { left: 68%; animation-delay: -7s; animation-duration: 16s; }
-.hero-petals span:nth-child(6) { left: 79%; animation-delay: -1s; animation-duration: 20s; width: 7px; height: 12px; }
-.hero-petals span:nth-child(7) { left: 88%; animation-delay: -11s; animation-duration: 17s; opacity: .45; }
-.hero-petals span:nth-child(8) { left: 48%; animation-delay: -16s; animation-duration: 22s; opacity: .35; }
-.hero-petals span:nth-child(9) { left: 5%; animation-delay: -6s; animation-duration: 17s; width: 6px; height: 10px; opacity: .32; }
-.hero-petals span:nth-child(10) { left: 18%; animation-delay: -14s; animation-duration: 20s; opacity: .46; }
-.hero-petals span:nth-child(11) { left: 33%; animation-delay: -3s; animation-duration: 16s; width: 8px; height: 13px; opacity: .38; }
-.hero-petals span:nth-child(12) { left: 62%; animation-delay: -18s; animation-duration: 21s; width: 7px; height: 12px; opacity: .42; }
-.hero-petals span:nth-child(13) { left: 73%; animation-delay: -10s; animation-duration: 15s; opacity: .5; }
-.hero-petals span:nth-child(14) { left: 94%; animation-delay: -4s; animation-duration: 19s; width: 6px; height: 10px; opacity: .36; }
-.hero-petals span:nth-child(15) { left: 22%; animation-delay: -20s; animation-duration: 22s; width: 10px; height: 15px; opacity: .28; }
-.hero-petals span:nth-child(16) { left: 52%; animation-delay: -8s; animation-duration: 18s; width: 7px; height: 11px; opacity: .44; }
-.hero-petals span:nth-child(17) { left: 84%; animation-delay: -15s; animation-duration: 20s; opacity: .34; }
-.hero-petals span:nth-child(18) { left: 38%; animation-delay: -22s; animation-duration: 23s; width: 6px; height: 9px; opacity: .3; }
+.hero-petals span {
+  position: absolute;
+  top: -8%;
+  left: var(--petal-left, 50%);
+  width: var(--petal-width, 9px);
+  height: var(--petal-height, 14px);
+  border-radius: 70% 30% 70% 30%;
+  background: rgba(201,103,125,.55);
+  filter: blur(.1px);
+  opacity: var(--petal-opacity, .45);
+  transform: rotate(var(--petal-rotate, 0deg));
+  animation: petal-drift var(--petal-duration, 18s) linear infinite;
+  animation-delay: var(--petal-delay, 0s);
+}
 @keyframes petal-drift {
   0% { translate: 0 -8vh; rotate: 0deg; }
   35% { translate: 34px 36vh; rotate: 130deg; }
