@@ -32,6 +32,10 @@ export function SettingsForm({ settings }: { settings: SiteSettingsData }) {
       <ConfigSection title="About & profile">
         <Field name="profileImageUrl" label="Profile image URL" value={settings.profileImageUrl || ""} />
         <MediaUploader targetInputId="profileImageUrl" defaultFolder="profile" />
+        <Field name="profileSectionEyebrow" label="Profile section eyebrow" value={settings.profileSectionEyebrow} />
+        <Field name="profileSectionTitle" label="Profile section title" value={settings.profileSectionTitle} />
+        <Text name="profileSectionDescription" label="Profile section description" value={settings.profileSectionDescription} />
+        <Field name="profileKicker" label="Profile kicker" value={settings.profileKicker} />
         <Field name="aboutTitle" label="About heading" value={settings.aboutTitle} />
         <Text name="aboutBody" label="About body" value={settings.aboutBody} rows={7} />
         <Field name="availability" label="Availability line" value={settings.availability} />

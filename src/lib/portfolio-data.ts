@@ -68,6 +68,10 @@ export type SiteSettingsData = {
   timezone: string;
   email: string;
   profileImageUrl?: string | null;
+  profileSectionEyebrow: string;
+  profileSectionTitle: string;
+  profileSectionDescription: string;
+  profileKicker: string;
   aboutTitle: string;
   aboutBody: string;
   availability: string;
@@ -331,6 +335,10 @@ export const fallbackSettings: SiteSettingsData = {
   timezone: "UTC+7 · WIB",
   email: "aryarizkyardhipratama@gmail.com",
   profileImageUrl: null,
+  profileSectionEyebrow: "02 / 人物誌",
+  profileSectionTitle: "Profile, recognition, and trajectory",
+  profileSectionDescription: "A complete view of the person behind the products: practice, education, competition results, and the path that connects them.",
+  profileKicker: "Builder first · systems-minded · product-aware",
   aboutTitle: "Builder first, technology second.",
   aboutBody: "I am an independent developer from Surabaya and the solo founder of the JalaJO ecosystem. I work across product design, backend architecture, trustworthy AI-assisted workflows, messaging systems, and deployment — usually owning the complete path from first prototype to a running service. Alongside technology, I have competed in national science and engineering events and am continuing my studies at Universitas Airlangga's Faculty of Law.",
   availability: "Open to selected product collaborations, engineering work, open-source conversations, and ambitious problems with clear constraints.",

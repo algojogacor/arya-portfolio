@@ -8,6 +8,21 @@ test("a complete existing portfolio draft validates", () => {
   assert.equal(result.success, true);
 });
 
+test("profile section copy is preserved in the visual editor draft", () => {
+  const result = PortfolioDraftSchema.safeParse({
+    settings: {
+      ...fallbackSettings,
+      profileSectionTitle: "A configurable profile heading",
+    },
+    projects: fallbackProjects,
+    posts: fallbackPosts,
+  });
+
+  assert.equal(result.success, true);
+  if (!result.success) return;
+  assert.equal(result.data.settings.profileSectionTitle, "A configurable profile heading");
+});
+
 test("validation returns field-specific paths", () => {
   const result = PortfolioDraftSchema.safeParse({ settings: { ...fallbackSettings, email: "not-an-email" }, projects: fallbackProjects, posts: fallbackPosts });
   assert.equal(result.success, false);

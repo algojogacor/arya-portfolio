@@ -15,6 +15,10 @@ create table if not exists public."SiteSettings" (
   timezone text not null default 'UTC+7 · WIB',
   email text not null,
   "profileImageUrl" text,
+  "profileSectionEyebrow" text not null default '02 / 人物誌',
+  "profileSectionTitle" text not null default 'Profile, recognition, and trajectory',
+  "profileSectionDescription" text not null default 'A complete view of the person behind the products: practice, education, competition results, and the path that connects them.',
+  "profileKicker" text not null default 'Builder first · systems-minded · product-aware',
   "aboutTitle" text not null,
   "aboutBody" text not null,
   availability text not null,
@@ -51,6 +55,10 @@ create table if not exists public."SiteSettings" (
 -- Safe additive migrations for projects that ran an earlier version of this file.
 alter table public."SiteSettings" add column if not exists "heroTitle" text not null default 'ARYA';
 alter table public."SiteSettings" add column if not exists "heroArtworkUrl" text;
+alter table public."SiteSettings" add column if not exists "profileSectionEyebrow" text not null default '02 / 人物誌';
+alter table public."SiteSettings" add column if not exists "profileSectionTitle" text not null default 'Profile, recognition, and trajectory';
+alter table public."SiteSettings" add column if not exists "profileSectionDescription" text not null default 'A complete view of the person behind the products: practice, education, competition results, and the path that connects them.';
+alter table public."SiteSettings" add column if not exists "profileKicker" text not null default 'Builder first · systems-minded · product-aware';
 
 alter table public."SiteSettings" add column if not exists "guestbookEnabled" boolean not null default true;
 alter table public."SiteSettings" add column if not exists "guestbookTitle" text not null default 'Leave a trace in the guestbook.';
@@ -236,6 +244,7 @@ begin
       name = settings_json->>'name', "heroEyebrow" = settings_json->>'heroEyebrow', "heroTitle" = settings_json->>'heroTitle',
       "heroStatement" = settings_json->>'heroStatement', "heroDescription" = settings_json->>'heroDescription', "heroArtworkUrl" = nullif(settings_json->>'heroArtworkUrl',''),
       location = settings_json->>'location', timezone = settings_json->>'timezone', email = settings_json->>'email', "profileImageUrl" = nullif(settings_json->>'profileImageUrl',''),
+      "profileSectionEyebrow" = settings_json->>'profileSectionEyebrow', "profileSectionTitle" = settings_json->>'profileSectionTitle', "profileSectionDescription" = settings_json->>'profileSectionDescription', "profileKicker" = settings_json->>'profileKicker',
       "aboutTitle" = settings_json->>'aboutTitle', "aboutBody" = settings_json->>'aboutBody', availability = settings_json->>'availability', skills = settings_json->'skills',
       experience = settings_json->'experience', signals = settings_json->'signals', achievements = settings_json->'achievements', milestones = settings_json->'milestones',
       education = settings_json->'education', languages = settings_json->'languages', "skillCategories" = settings_json->'skillCategories', "currentBuilding" = settings_json->'currentBuilding',

@@ -88,6 +88,7 @@ export async function saveSettingsAction(form: FormData) {
   const payload = {
     id: "main", name: text(form, "name"), heroEyebrow: text(form, "heroEyebrow"), heroTitle: text(form, "heroTitle", "ARYA"), heroStatement: text(form, "heroStatement"),
     heroDescription: text(form, "heroDescription"), heroArtworkUrl: nullable(form, "heroArtworkUrl"), location: text(form, "location"), timezone: text(form, "timezone"), email: text(form, "email"), profileImageUrl: nullable(form, "profileImageUrl"),
+    profileSectionEyebrow: text(form, "profileSectionEyebrow"), profileSectionTitle: text(form, "profileSectionTitle"), profileSectionDescription: text(form, "profileSectionDescription"), profileKicker: text(form, "profileKicker"),
     aboutTitle: text(form, "aboutTitle"), aboutBody: text(form, "aboutBody"), availability: text(form, "availability"), skills: lines(text(form, "skills")),
     experience: parseExperience(text(form, "experience")), signals: parseSignals(text(form, "signals")), achievements: parseAchievements(text(form, "achievements")),
     milestones: parseMilestones(text(form, "milestones")), education: parseEducation(text(form, "education")), languages: parseLanguages(text(form, "languages")),

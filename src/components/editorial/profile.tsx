@@ -8,17 +8,17 @@ export function ProfileSection({ settings }: { settings: SiteSettingsData }) {
     <section id="about" className="section section-profile">
       <div className="shell">
         <Reveal className="section-heading-grid section-heading-grid-profile">
-          <p className="section-index">02 / 人物誌</p>
+          <p className="section-index" data-editor-entity="settings" data-editor-field="profileSectionEyebrow">{settings.profileSectionEyebrow}</p>
           <div>
-            <h2>Profile, recognition, and trajectory</h2>
-            <p>A complete view of the person behind the products: practice, education, competition results, and the path that connects them.</p>
+            <h2 data-editor-entity="settings" data-editor-field="profileSectionTitle">{settings.profileSectionTitle}</h2>
+            <p data-editor-entity="settings" data-editor-field="profileSectionDescription">{settings.profileSectionDescription}</p>
           </div>
         </Reveal>
 
         <div className="profile-grid">
           <Reveal className="profile-story" delay={0.03}>
             {settings.profileImageUrl ? <figure className="about-portrait profile-portrait" data-editor-entity="settings" data-editor-field="profileImageUrl"><img src={settings.profileImageUrl} alt={`${settings.name} portrait`} /></figure> : null}
-            <p className="profile-kicker">Builder first · systems-minded · product-aware</p>
+            <p className="profile-kicker" data-editor-entity="settings" data-editor-field="profileKicker">{settings.profileKicker}</p>
             <h3 data-editor-entity="settings" data-editor-field="aboutTitle">{settings.aboutTitle}</h3>
             <p className="profile-lead" data-editor-entity="settings" data-editor-field="aboutBody">{settings.aboutBody}</p>
             <p className="availability" data-editor-entity="settings" data-editor-field="availability">{settings.availability}</p>
