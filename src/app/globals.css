@@ -2111,3 +2111,36 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .visual-editor-frame-shell, .visual-device-switcher button, .visual-editor-sidebar nav button { transition: none; }
 }
+
+/* Narrow-screen project covers retain their source framing instead of being
+   stretched into the desktop card height. */
+@media (max-width: 720px) {
+  .work-visual.has-project-cover {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+  .work-visual.has-project-cover .project-cover,
+  .work-visual.has-project-cover .project-cover-image {
+    height: 100%;
+    min-height: 0;
+  }
+  .work-visual.has-project-cover .project-cover-image {
+    width: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+}
+
+/* The device preview must fit a phone viewport rather than forcing a desktop
+   canvas width into the mobile editor. */
+@media (max-width: 480px) {
+  .visual-editor-stage {
+    padding: 0;
+    overflow: hidden;
+  }
+  .visual-editor-stage.is-mobile .visual-editor-frame-shell {
+    width: 100%;
+    min-width: 0;
+    height: min(72svh, 650px);
+  }
+}

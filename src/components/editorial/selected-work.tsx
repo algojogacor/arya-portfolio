@@ -107,7 +107,7 @@ export function SelectedWork({ projects }: { projects: PortfolioProject[] }) {
           {projects.slice(0, 5).map((project, index) => (
             <Reveal key={project.id} delay={index * 0.04}>
               <article className={`work-item work-item-${project.slug}`}>
-                <Link href={`/work/${project.slug}`} className="work-visual" aria-label={`Read ${project.title} case study`}>
+                <Link href={`/work/${project.slug}`} className={`work-visual${project.coverUrl ? " has-project-cover" : ""}`} aria-label={`Read ${project.title} case study`}>
                   <ProjectVisual project={project} />
                 </Link>
                 <div className="work-copy">
