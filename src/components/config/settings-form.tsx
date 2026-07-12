@@ -64,6 +64,9 @@ export function SettingsForm({ settings }: { settings: SiteSettingsData }) {
       </ConfigSection>
 
       <ConfigSection title="Now & currently building">
+        <Field name="labSectionEyebrow" label="Lab section eyebrow" value={settings.labSectionEyebrow} />
+        <Field name="labSectionTitle" label="Lab section title" value={settings.labSectionTitle} />
+        <Text name="labSectionDescription" label="Lab section description" value={settings.labSectionDescription} />
         <Field name="nowLastUpdated" label="Last updated label" value={settings.nowLastUpdated} />
         <Text name="currentBuilding" label="name | status | description | comma-separated tech" value={currentBuilding} rows={8} />
         <Text name="nowFocus" label="Current focus — label | detail" value={nowFocus} rows={7} />

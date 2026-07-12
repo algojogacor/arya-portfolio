@@ -30,6 +30,9 @@ create table if not exists public."SiteSettings" (
   education jsonb not null default '[]'::jsonb,
   languages jsonb not null default '[]'::jsonb,
   "skillCategories" jsonb not null default '[]'::jsonb,
+  "labSectionEyebrow" text not null default '03 / 研究室',
+  "labSectionTitle" text not null default 'Now, lab, and field notes',
+  "labSectionDescription" text not null default 'Current builds, working habits, tools, and technical writing — the active layer behind the finished case studies.',
   "currentBuilding" jsonb not null default '[]'::jsonb,
   "nowFocus" jsonb not null default '[]'::jsonb,
   "nowVibe" jsonb not null default '[]'::jsonb,
@@ -70,6 +73,9 @@ alter table public."SiteSettings" add column if not exists milestones jsonb not 
 alter table public."SiteSettings" add column if not exists education jsonb not null default '[]'::jsonb;
 alter table public."SiteSettings" add column if not exists languages jsonb not null default '[]'::jsonb;
 alter table public."SiteSettings" add column if not exists "skillCategories" jsonb not null default '[]'::jsonb;
+alter table public."SiteSettings" add column if not exists "labSectionEyebrow" text not null default '03 / 研究室';
+alter table public."SiteSettings" add column if not exists "labSectionTitle" text not null default 'Now, lab, and field notes';
+alter table public."SiteSettings" add column if not exists "labSectionDescription" text not null default 'Current builds, working habits, tools, and technical writing — the active layer behind the finished case studies.';
 alter table public."SiteSettings" add column if not exists "currentBuilding" jsonb not null default '[]'::jsonb;
 alter table public."SiteSettings" add column if not exists "nowFocus" jsonb not null default '[]'::jsonb;
 alter table public."SiteSettings" add column if not exists "nowVibe" jsonb not null default '[]'::jsonb;
@@ -247,7 +253,7 @@ begin
       "profileSectionEyebrow" = settings_json->>'profileSectionEyebrow', "profileSectionTitle" = settings_json->>'profileSectionTitle', "profileSectionDescription" = settings_json->>'profileSectionDescription', "profileKicker" = settings_json->>'profileKicker',
       "aboutTitle" = settings_json->>'aboutTitle', "aboutBody" = settings_json->>'aboutBody', availability = settings_json->>'availability', skills = settings_json->'skills',
       experience = settings_json->'experience', signals = settings_json->'signals', achievements = settings_json->'achievements', milestones = settings_json->'milestones',
-      education = settings_json->'education', languages = settings_json->'languages', "skillCategories" = settings_json->'skillCategories', "currentBuilding" = settings_json->'currentBuilding',
+      education = settings_json->'education', languages = settings_json->'languages', "skillCategories" = settings_json->'skillCategories', "labSectionEyebrow" = settings_json->>'labSectionEyebrow', "labSectionTitle" = settings_json->>'labSectionTitle', "labSectionDescription" = settings_json->>'labSectionDescription', "currentBuilding" = settings_json->'currentBuilding',
       "nowFocus" = settings_json->'nowFocus', "nowVibe" = settings_json->'nowVibe', "toolCategories" = settings_json->'toolCategories', testimonials = settings_json->'testimonials',
       "nowLastUpdated" = settings_json->>'nowLastUpdated', "certificateBundleUrl" = nullif(settings_json->>'certificateBundleUrl',''), "guestbookEnabled" = (settings_json->>'guestbookEnabled')::boolean,
       "guestbookTitle" = settings_json->>'guestbookTitle', "guestbookBody" = settings_json->>'guestbookBody', "githubUrl" = nullif(settings_json->>'githubUrl',''),

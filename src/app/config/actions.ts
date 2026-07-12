@@ -92,7 +92,7 @@ export async function saveSettingsAction(form: FormData) {
     aboutTitle: text(form, "aboutTitle"), aboutBody: text(form, "aboutBody"), availability: text(form, "availability"), skills: lines(text(form, "skills")),
     experience: parseExperience(text(form, "experience")), signals: parseSignals(text(form, "signals")), achievements: parseAchievements(text(form, "achievements")),
     milestones: parseMilestones(text(form, "milestones")), education: parseEducation(text(form, "education")), languages: parseLanguages(text(form, "languages")),
-    skillCategories: parseSkillCategories(text(form, "skillCategories")), currentBuilding: parseCurrentBuilding(text(form, "currentBuilding")),
+    skillCategories: parseSkillCategories(text(form, "skillCategories")), labSectionEyebrow: text(form, "labSectionEyebrow"), labSectionTitle: text(form, "labSectionTitle"), labSectionDescription: text(form, "labSectionDescription"), currentBuilding: parseCurrentBuilding(text(form, "currentBuilding")),
     nowFocus: parseNowItems(text(form, "nowFocus")), nowVibe: parseNowItems(text(form, "nowVibe")), toolCategories: parseToolCategories(text(form, "toolCategories")),
     testimonials: parseTestimonials(text(form, "testimonials")), nowLastUpdated: text(form, "nowLastUpdated"), certificateBundleUrl: nullable(form, "certificateBundleUrl"),
     guestbookEnabled: form.get("guestbookEnabled") === "on", guestbookTitle: text(form, "guestbookTitle", "Leave a trace in the guestbook."), guestbookBody: text(form, "guestbookBody"),

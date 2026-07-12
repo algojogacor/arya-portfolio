@@ -23,6 +23,21 @@ test("profile section copy is preserved in the visual editor draft", () => {
   assert.equal(result.data.settings.profileSectionTitle, "A configurable profile heading");
 });
 
+test("lab section copy is preserved in the visual editor draft", () => {
+  const result = PortfolioDraftSchema.safeParse({
+    settings: {
+      ...fallbackSettings,
+      labSectionTitle: "A configurable lab heading",
+    },
+    projects: fallbackProjects,
+    posts: fallbackPosts,
+  });
+
+  assert.equal(result.success, true);
+  if (!result.success) return;
+  assert.equal(result.data.settings.labSectionTitle, "A configurable lab heading");
+});
+
 test("validation returns field-specific paths", () => {
   const result = PortfolioDraftSchema.safeParse({ settings: { ...fallbackSettings, email: "not-an-email" }, projects: fallbackProjects, posts: fallbackPosts });
   assert.equal(result.success, false);

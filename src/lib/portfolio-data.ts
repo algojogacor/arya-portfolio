@@ -83,6 +83,9 @@ export type SiteSettingsData = {
   education: EducationItem[];
   languages: LanguageItem[];
   skillCategories: SkillCategoryItem[];
+  labSectionEyebrow: string;
+  labSectionTitle: string;
+  labSectionDescription: string;
   currentBuilding: BuildingItem[];
   nowFocus: NowItem[];
   nowVibe: NowItem[];
@@ -354,6 +357,9 @@ export const fallbackSettings: SiteSettingsData = {
   education: fallbackEducation,
   languages: fallbackLanguages,
   skillCategories: fallbackSkillCategories,
+  labSectionEyebrow: "03 / 研究室",
+  labSectionTitle: "Now, lab, and field notes",
+  labSectionDescription: "Current builds, working habits, tools, and technical writing — the active layer behind the finished case studies.",
   currentBuilding: fallbackCurrentBuilding,
   nowFocus: fallbackNowFocus,
   nowVibe: fallbackNowVibe,
