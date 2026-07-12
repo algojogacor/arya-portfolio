@@ -29,7 +29,7 @@ export function EditorialHero({ settings }: { settings: SiteSettingsData }) {
         <Reveal className="hero-title-block">
           <p className="hero-overline" data-editor-entity="settings" data-editor-field="heroEyebrow">{settings.heroEyebrow}</p>
           <h1 className="hero-title" data-editor-entity="settings" data-editor-field="heroTitle">{settings.heroTitle}</h1>
-          <p className="hero-full-name">{subtitleName || settings.name}</p>
+          <p className="hero-full-name" data-editor-entity="settings" data-editor-field="name">{subtitleName || settings.name}</p>
         </Reveal>
 
         <Reveal className="hero-introduction" delay={0.08}>

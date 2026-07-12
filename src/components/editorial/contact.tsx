@@ -22,7 +22,7 @@ export function ContactSection({ settings }: { settings: SiteSettingsData }) {
         </Reveal>
         <Reveal className="contact-copy" delay={0.05}>
           <p data-editor-entity="settings" data-editor-field="contactBody">{settings.contactBody}</p>
-          <div className="contact-context"><span>{settings.location}</span><span>{settings.timezone}</span></div>
+          <div className="contact-context"><span data-editor-entity="settings" data-editor-field="location">{settings.location}</span><span data-editor-entity="settings" data-editor-field="timezone">{settings.timezone}</span></div>
           <a className="contact-email" href={`mailto:${settings.email}`} data-editor-entity="settings" data-editor-field="email">{settings.email}</a>
           <ContactActions email={settings.email} />
           <div className="social-list">

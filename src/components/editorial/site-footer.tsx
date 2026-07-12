@@ -15,12 +15,12 @@ export async function SiteFooter() {
       <div className="shell footer-main">
         <div className="footer-identity">
           <span className="footer-mark" aria-hidden="true">桜</span>
-          <div><strong>{settings.name}</strong><p>{settings.heroStatement}</p></div>
+          <div><strong data-editor-entity="settings" data-editor-field="name">{settings.name}</strong><p data-editor-entity="settings" data-editor-field="heroStatement">{settings.heroStatement}</p></div>
         </div>
         <nav aria-label="Footer explore links"><h2>Explore</h2><Link href="/#work">Selected work</Link><Link href="/work">All projects</Link><Link href="/writing">All writing</Link><Link href="/#guestbook">Guestbook</Link></nav>
         <nav aria-label="Footer connect links"><h2>Connect</h2>{connect.map(([label, href]) => <a key={label} href={href} target={href.startsWith("http") ? "_blank" : undefined} rel={href.startsWith("http") ? "noreferrer" : undefined}>{label} ↗</a>)}</nav>
       </div>
-      <div className="shell footer-meta"><span>Built in Surabaya · {new Date().getFullYear()}</span><span>{settings.timezone}</span><a href="/#home">Return to top ↑</a></div>
+      <div className="shell footer-meta"><span>Built in Surabaya · {new Date().getFullYear()}</span><span data-editor-entity="settings" data-editor-field="timezone">{settings.timezone}</span><a href="/#home">Return to top ↑</a></div>
     </footer>
   );
 }

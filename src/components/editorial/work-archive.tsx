@@ -31,10 +31,10 @@ export function WorkArchive({ projects }: { projects: PortfolioProject[] }) {
             <h2 data-editor-entity="project" data-editor-id={project.id} data-editor-field="title">{project.title}</h2>
             <p data-editor-entity="project" data-editor-id={project.id} data-editor-field="summary">{project.summary}</p>
             <dl>
-              {project.metrics.slice(0, 3).map((metric) => <div key={metric.label}><dt>{metric.label}</dt><dd>{metric.value}</dd></div>)}
+              {project.metrics.slice(0, 3).map((metric, metricIndex) => <div key={metric.label}><dt data-editor-entity="project" data-editor-id={project.id} data-editor-field={`metrics.${metricIndex}.label`}>{metric.label}</dt><dd data-editor-entity="project" data-editor-id={project.id} data-editor-field={`metrics.${metricIndex}.value`}>{metric.value}</dd></div>)}
             </dl>
-            <ul>{project.stack.slice(0, 5).map((tech) => <li key={tech}>{tech}</li>)}</ul>
-            <footer><span>{project.year}</span><span>Open case study ↗</span></footer>
+            <ul>{project.stack.slice(0, 5).map((tech, techIndex) => <li key={tech} data-editor-entity="project" data-editor-id={project.id} data-editor-field={`stack.${techIndex}`}>{tech}</li>)}</ul>
+            <footer><span data-editor-entity="project" data-editor-id={project.id} data-editor-field="year">{project.year}</span><span>Open case study ↗</span></footer>
           </Link>
         ))}
       </div>

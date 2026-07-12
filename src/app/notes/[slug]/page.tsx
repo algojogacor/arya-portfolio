@@ -36,12 +36,12 @@ export default async function NotePage({ params }: { params: Promise<{ slug: str
       <header className="article-header">
         <div className="shell">
           <Link className="back-link" href="/#notes">← Back to notes</Link>
-          <p className="article-kicker">{post.category} / {post.date} / {post.readingTime}</p>
+          <p className="article-kicker"><span data-editor-entity="post" data-editor-id={post.id} data-editor-field="category">{post.category}</span> / <span data-editor-entity="post" data-editor-id={post.id} data-editor-field="date">{post.date}</span> / <span data-editor-entity="post" data-editor-id={post.id} data-editor-field="readingTime">{post.readingTime}</span></p>
           <h1 className="article-title" data-editor-entity="post" data-editor-id={post.id} data-editor-field="title">{post.title}</h1>
           <p className="article-deck" data-editor-entity="post" data-editor-id={post.id} data-editor-field="excerpt">{post.excerpt}</p>
         </div>
       </header>
-      <article className="article-body prose"><ReactMarkdown>{post.content}</ReactMarkdown></article>
+      <article className="article-body prose" data-editor-entity="post" data-editor-id={post.id} data-editor-field="content"><ReactMarkdown>{post.content}</ReactMarkdown></article>
       <SiteFooter />
     </main>
   );

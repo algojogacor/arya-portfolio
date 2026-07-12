@@ -1,9 +1,26 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/editorial/reveal";
 import { GitHubRepoStats } from "@/components/editorial/github-repo-stats";
 import { LarasSystemDiagram } from "@/components/editorial/laras-system-diagram";
 import type { PortfolioProject } from "@/lib/portfolio-data";
+
+function EditableProjectText({ project, path, children }: { project: PortfolioProject; path: string; children: ReactNode }) {
+  return <span data-editor-entity="project" data-editor-id={project.id} data-editor-field={path}>{children}</span>;
+}
+
+function EditableProjectStack({ project, limit }: { project: PortfolioProject; limit: number }) {
+  return (
+    <>
+      {project.stack.slice(0, limit).map((tech, techIndex) => (
+        <span key={tech} data-editor-entity="project" data-editor-id={project.id} data-editor-field={`stack.${techIndex}`}>
+          {tech}{techIndex < Math.min(project.stack.length, limit) - 1 ? " · " : ""}
+        </span>
+      ))}
+    </>
+  );
+}
 
 function GenericProjectPlate({ project }: { project: PortfolioProject }) {
   const monogram = project.title
@@ -17,27 +34,27 @@ function GenericProjectPlate({ project }: { project: PortfolioProject }) {
     <div className="project-plate" aria-hidden="true">
       <div className="project-plate-grid" />
       <div className="project-plate-header">
-        <span>Folio {project.indexLabel}</span>
-        <span>{project.status}</span>
+        <span>Folio <EditableProjectText project={project} path="indexLabel">{project.indexLabel}</EditableProjectText></span>
+        <EditableProjectText project={project} path="status">{project.status}</EditableProjectText>
       </div>
       <div className="project-plate-center">
         <span className="project-monogram">{monogram}</span>
         <div>
           <p>Selected system</p>
-          <h4>{project.title}</h4>
+          <h4 data-editor-entity="project" data-editor-id={project.id} data-editor-field="title">{project.title}</h4>
         </div>
       </div>
       <dl className="project-plate-metrics">
-        {project.metrics.slice(0, 3).map((metric) => (
+        {project.metrics.slice(0, 3).map((metric, metricIndex) => (
           <div key={`${metric.label}-${metric.value}`}>
-            <dt>{metric.label}</dt>
-            <dd>{metric.value}</dd>
+            <dt data-editor-entity="project" data-editor-id={project.id} data-editor-field={`metrics.${metricIndex}.label`}>{metric.label}</dt>
+            <dd data-editor-entity="project" data-editor-id={project.id} data-editor-field={`metrics.${metricIndex}.value`}>{metric.value}</dd>
           </div>
         ))}
       </dl>
       <div className="project-plate-footer">
-        <span>{project.year}</span>
-        <span>{project.stack.slice(0, 3).join(" · ")}</span>
+        <EditableProjectText project={project} path="year">{project.year}</EditableProjectText>
+        <span><EditableProjectStack project={project} limit={3} /></span>
       </div>
     </div>
   );
@@ -48,7 +65,7 @@ function ProjectVisual({ project }: { project: PortfolioProject }) {
     return (
       <figure className="project-cover" data-editor-entity="project" data-editor-id={project.id} data-editor-field="coverUrl">
         <img className="project-cover-image" src={project.coverUrl} alt={`${project.title} interface`} />
-        <figcaption>{project.title} · project view</figcaption>
+        <figcaption><EditableProjectText project={project} path="title">{project.title}</EditableProjectText> · project view</figcaption>
       </figure>
     );
   }
@@ -57,12 +74,12 @@ function ProjectVisual({ project }: { project: PortfolioProject }) {
     return (
       <div className="project-plate project-plate-laras" aria-hidden="true">
         <div className="project-plate-header">
-          <span>Folio {project.indexLabel}</span>
-          <span>{project.status}</span>
+          <span>Folio <EditableProjectText project={project} path="indexLabel">{project.indexLabel}</EditableProjectText></span>
+          <EditableProjectText project={project} path="status">{project.status}</EditableProjectText>
         </div>
         <LarasSystemDiagram compact />
         <div className="project-plate-footer">
-          <span>{project.year}</span>
+          <EditableProjectText project={project} path="year">{project.year}</EditableProjectText>
           <span>One profile · five verticals</span>
         </div>
       </div>
@@ -104,11 +121,11 @@ export function SelectedWork({ projects }: { projects: PortfolioProject[] }) {
                   <GitHubRepoStats repositoryUrl={project.repositoryUrl} />
                   <ol className="project-features" aria-label={`${project.title} defining features`}>
                     {project.features.slice(0, 3).map((feature, featureIndex) => (
-                      <li key={feature}><span>{String(featureIndex + 1).padStart(2, "0")}</span>{feature}</li>
+                      <li key={feature}><span>{String(featureIndex + 1).padStart(2, "0")}</span><span data-editor-entity="project" data-editor-id={project.id} data-editor-field={`features.${featureIndex}`}>{feature}</span></li>
                     ))}
                   </ol>
                   <ul className="stack-list" aria-label={`${project.title} technology stack`}>
-                    {project.stack.slice(0, 5).map((tech) => <li key={tech}>{tech}</li>)}
+                    {project.stack.slice(0, 5).map((tech, techIndex) => <li key={tech} data-editor-entity="project" data-editor-id={project.id} data-editor-field={`stack.${techIndex}`}>{tech}</li>)}
                   </ul>
                   <Link className="case-link" href={`/work/${project.slug}`}>
                     Read case study <ArrowUpRight aria-hidden="true" />

@@ -28,7 +28,7 @@ export function WritingArchive({ posts }: { posts: PortfolioPost[] }) {
           <Link key={post.id} href={`/notes/${post.slug}`} className="writing-archive-row">
             <span>{String(index + 1).padStart(2, "0")}</span>
             <div><h2 data-editor-entity="post" data-editor-id={post.id} data-editor-field="title">{post.title}</h2><p data-editor-entity="post" data-editor-id={post.id} data-editor-field="excerpt">{post.excerpt}</p></div>
-            <div><span>{post.category}</span><span>{post.readingTime}</span><span>{post.date}</span></div>
+            <div><span data-editor-entity="post" data-editor-id={post.id} data-editor-field="category">{post.category}</span><span data-editor-entity="post" data-editor-id={post.id} data-editor-field="readingTime">{post.readingTime}</span><span data-editor-entity="post" data-editor-id={post.id} data-editor-field="date">{post.date}</span></div>
             <span aria-hidden="true">↗</span>
           </Link>
         ))}

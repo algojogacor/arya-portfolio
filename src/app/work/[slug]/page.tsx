@@ -57,13 +57,15 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           <h1 className="article-title" data-editor-entity="project" data-editor-id={project.id} data-editor-field="title">{project.title}</h1>
           <p className="article-deck" data-editor-entity="project" data-editor-id={project.id} data-editor-field="summary">{project.summary}</p>
           <div className="article-meta">
-            <span data-editor-entity="project" data-editor-id={project.id} data-editor-field="year">{project.year}</span><span data-editor-entity="project" data-editor-id={project.id} data-editor-field="role">{project.role}</span><span>{project.stack.join(" · ")}</span>
+            <span data-editor-entity="project" data-editor-id={project.id} data-editor-field="year">{project.year}</span>
+            <span data-editor-entity="project" data-editor-id={project.id} data-editor-field="role">{project.role}</span>
+            <span>{project.stack.map((tech, techIndex) => <span key={tech} data-editor-entity="project" data-editor-id={project.id} data-editor-field={`stack.${techIndex}`}>{tech}{techIndex < project.stack.length - 1 ? " · " : ""}</span>)}</span>
           </div>
         </div>
       </header>
 
       <article className="article-body shell">
-        {project.coverUrl ? <figure className="case-media"><img src={project.coverUrl} alt={`${project.title} project cover`} /></figure> : null}
+        {project.coverUrl ? <figure className="case-media" data-editor-entity="project" data-editor-id={project.id} data-editor-field="coverUrl"><img src={project.coverUrl} alt={`${project.title} project cover`} /></figure> : null}
         {project.slug === "laras" ? (
           <section className="case-system-feature" aria-labelledby="laras-system-title">
             <div>
@@ -76,7 +78,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         ) : null}
         {project.metrics.length ? (
           <div className="case-metrics">
-            {project.metrics.map((metric) => <div className="case-metric" key={metric.label}><strong>{metric.value}</strong><span>{metric.label}</span></div>)}
+            {project.metrics.map((metric, metricIndex) => <div className="case-metric" key={metric.label}><strong data-editor-entity="project" data-editor-id={project.id} data-editor-field={`metrics.${metricIndex}.value`}>{metric.value}</strong><span data-editor-entity="project" data-editor-id={project.id} data-editor-field={`metrics.${metricIndex}.label`}>{metric.label}</span></div>)}
           </div>
         ) : null}
         <div className="case-grid">
@@ -98,7 +100,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
                 <ol>{project.features.map((feature, index) => <li key={feature}><span>{String(index + 1).padStart(2, "0")}</span><span data-editor-entity="project" data-editor-id={project.id} data-editor-field={`features.${index}`}>{feature}</span></li>)}</ol>
               </section>
             ) : null}
-            {project.media.map((media) => <figure className="case-media" key={media.url}><img src={media.url} alt={media.alt} /><figcaption>{media.caption || media.alt}</figcaption></figure>)}
+            {project.media.map((media, mediaIndex) => <figure className="case-media" key={media.url} data-editor-entity="project" data-editor-id={project.id} data-editor-field={`media.${mediaIndex}.url`}><img src={media.url} alt={media.alt} /><figcaption data-editor-entity="project" data-editor-id={project.id} data-editor-field={`media.${mediaIndex}.${media.caption ? "caption" : "alt"}`}>{media.caption || media.alt}</figcaption></figure>)}
             <div className="case-links">
               {project.repositoryUrl ? <a className="editorial-link" href={project.repositoryUrl} target="_blank" rel="noreferrer">Repository ↗</a> : null}
               {project.liveUrl ? <a className="editorial-link" href={project.liveUrl} target="_blank" rel="noreferrer">Visit product ↗</a> : null}
@@ -111,7 +113,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <section className="next-case">
           <Link href={`/work/${nextProject.slug}`} className="shell next-case-link">
             <span className="section-index">Next case study</span>
-            <strong>{nextProject.title}</strong>
+            <strong data-editor-entity="project" data-editor-id={nextProject.id} data-editor-field="title">{nextProject.title}</strong>
             <span aria-hidden="true">↗</span>
           </Link>
         </section>

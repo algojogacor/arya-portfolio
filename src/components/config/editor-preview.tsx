@@ -79,7 +79,7 @@ function PreviewPageSurface({ draft, page }: { draft: PortfolioDraft; page: Prev
   }
   if (page.type === "post") {
     const post = draft.posts.find((item) => item.id === page.id);
-    return post ? <main><header className="article-header"><div className="shell"><p className="article-kicker">{post.category} / {post.date} / {post.readingTime}</p><h1 className="article-title" data-editor-entity="post" data-editor-id={post.id} data-editor-field="title">{post.title}</h1><p className="article-deck" data-editor-entity="post" data-editor-id={post.id} data-editor-field="excerpt">{post.excerpt}</p></div></header><article className="article-body prose"><ReactMarkdown>{post.content}</ReactMarkdown></article></main> : <PreviewMissing />;
+    return post ? <main><header className="article-header"><div className="shell"><p className="article-kicker"><span data-editor-entity="post" data-editor-id={post.id} data-editor-field="category">{post.category}</span> / <span data-editor-entity="post" data-editor-id={post.id} data-editor-field="date">{post.date}</span> / <span data-editor-entity="post" data-editor-id={post.id} data-editor-field="readingTime">{post.readingTime}</span></p><h1 className="article-title" data-editor-entity="post" data-editor-id={post.id} data-editor-field="title">{post.title}</h1><p className="article-deck" data-editor-entity="post" data-editor-id={post.id} data-editor-field="excerpt">{post.excerpt}</p></div></header><article className="article-body prose" data-editor-entity="post" data-editor-id={post.id} data-editor-field="content"><ReactMarkdown>{post.content}</ReactMarkdown></article></main> : <PreviewMissing />;
   }
 
   const featured = draft.projects.filter((project) => project.featured && project.published);
@@ -111,7 +111,7 @@ function ProjectDraftPreview({ project }: { project: PortfolioProject }) {
       <p className="article-kicker"><span data-editor-entity="project" data-editor-id={project.id} data-editor-field="indexLabel">{project.indexLabel}</span> / Case study / <span data-editor-entity="project" data-editor-id={project.id} data-editor-field="status">{project.status}</span></p>
       <h1 className="article-title" data-editor-entity="project" data-editor-id={project.id} data-editor-field="title">{project.title}</h1>
       <p className="article-deck" data-editor-entity="project" data-editor-id={project.id} data-editor-field="summary">{project.summary}</p>
-      <div className="article-meta"><span data-editor-entity="project" data-editor-id={project.id} data-editor-field="year">{project.year}</span><span data-editor-entity="project" data-editor-id={project.id} data-editor-field="role">{project.role}</span><span>{project.stack.join(" · ")}</span></div>
+      <div className="article-meta"><span data-editor-entity="project" data-editor-id={project.id} data-editor-field="year">{project.year}</span><span data-editor-entity="project" data-editor-id={project.id} data-editor-field="role">{project.role}</span><span>{project.stack.map((tech, techIndex) => <span key={tech} data-editor-entity="project" data-editor-id={project.id} data-editor-field={`stack.${techIndex}`}>{tech}{techIndex < project.stack.length - 1 ? " · " : ""}</span>)}</span></div>
     </div></header>
     <article className="article-body shell">
       {project.coverUrl ? <figure className="case-media" data-editor-entity="project" data-editor-id={project.id} data-editor-field="coverUrl"><img src={project.coverUrl} alt={`${project.title} project cover`} /></figure> : null}
@@ -120,7 +120,7 @@ function ProjectDraftPreview({ project }: { project: PortfolioProject }) {
       <div className="case-grid"><aside className="case-toc">{sections.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}</aside><div className="case-content">
         {sections.map(([id, label, body], index) => <section id={id} key={id}><div className="case-section-number">{String(index + 1).padStart(2, "0")}</div><h2>{label}</h2><p data-editor-entity="project" data-editor-id={project.id} data-editor-field={id}>{body}</p></section>)}
         <section className="case-feature-ledger"><div className="case-section-number">08</div><h2>Defining features</h2><ol>{project.features.map((feature, index) => <li key={`${feature}-${index}`}><span>{String(index + 1).padStart(2, "0")}</span><span data-editor-entity="project" data-editor-id={project.id} data-editor-field={`features.${index}`}>{feature}</span></li>)}</ol></section>
-        {project.media.map((media, index) => <figure className="case-media" key={index} data-editor-entity="project" data-editor-id={project.id} data-editor-field={`media.${index}.url`}><img src={media.url} alt={media.alt} /><figcaption data-editor-entity="project" data-editor-id={project.id} data-editor-field={`media.${index}.caption`}>{media.caption || media.alt}</figcaption></figure>)}
+        {project.media.map((media, index) => <figure className="case-media" key={index} data-editor-entity="project" data-editor-id={project.id} data-editor-field={`media.${index}.url`}><img src={media.url} alt={media.alt} /><figcaption data-editor-entity="project" data-editor-id={project.id} data-editor-field={`media.${index}.${media.caption ? "caption" : "alt"}`}>{media.caption || media.alt}</figcaption></figure>)}
       </div></div>
     </article>
   </main>;

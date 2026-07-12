@@ -2,7 +2,7 @@ import { Reveal } from "@/components/editorial/reveal";
 import type { SiteSettingsData } from "@/lib/portfolio-data";
 
 export function ProfileSection({ settings }: { settings: SiteSettingsData }) {
-  const visibleTestimonials = settings.testimonials.filter((item) => item.visible);
+  const visibleTestimonials = settings.testimonials.map((item, index) => ({ ...item, index })).filter((item) => item.visible);
 
   return (
     <section id="about" className="section section-profile">
@@ -25,7 +25,7 @@ export function ProfileSection({ settings }: { settings: SiteSettingsData }) {
             <dl className="identity-ledger">
               <div><dt>Based in</dt><dd data-editor-entity="settings" data-editor-field="location">{settings.location}</dd></div>
               <div><dt>Timezone</dt><dd data-editor-entity="settings" data-editor-field="timezone">{settings.timezone}</dd></div>
-              <div><dt>Languages</dt><dd>{settings.languages.map((item) => item.name).join(" · ")}</dd></div>
+              <div><dt>Languages</dt><dd>{settings.languages.map((item, index) => <span key={item.name} data-editor-entity="settings" data-editor-field={`languages.${index}.name`}>{item.name}{index < settings.languages.length - 1 ? " · " : ""}</span>)}</dd></div>
             </dl>
           </Reveal>
 
@@ -78,7 +78,7 @@ export function ProfileSection({ settings }: { settings: SiteSettingsData }) {
               {settings.milestones.map((milestone, index) => (
                 <article key={`${milestone.period}-${milestone.title}`} className="journey-item">
                   <div className="journey-period" data-editor-entity="settings" data-editor-field={`milestones.${index}.period`}>{milestone.period}</div>
-                  <div className="journey-copy"><h4 data-editor-entity="settings" data-editor-field={`milestones.${index}.title`}>{milestone.title}</h4><p data-editor-entity="settings" data-editor-field={`milestones.${index}.description`}>{milestone.description}</p><ul className="stack-list journey-tags">{milestone.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul></div>
+                  <div className="journey-copy"><h4 data-editor-entity="settings" data-editor-field={`milestones.${index}.title`}>{milestone.title}</h4><p data-editor-entity="settings" data-editor-field={`milestones.${index}.description`}>{milestone.description}</p><ul className="stack-list journey-tags">{milestone.tags.map((tag, tagIndex) => <li key={tag} data-editor-entity="settings" data-editor-field={`milestones.${index}.tags.${tagIndex}`}>{tag}</li>)}</ul></div>
                 </article>
               ))}
             </div>
@@ -89,7 +89,7 @@ export function ProfileSection({ settings }: { settings: SiteSettingsData }) {
           <div className="education-block">
             <div className="subsection-heading"><p className="section-index">Background</p><h3>Education & languages</h3></div>
             <div className="education-list">
-              {settings.education.map((item, index) => <article key={`${item.year}-${item.title}`} className="education-item"><div><span data-editor-entity="settings" data-editor-field={`education.${index}.year`}>{item.year}</span>{item.current ? <span className="current-marker">Current</span> : null}</div><h4 data-editor-entity="settings" data-editor-field={`education.${index}.title`}>{item.title}</h4><p className="education-subtitle" data-editor-entity="settings" data-editor-field={`education.${index}.subtitle`}>{item.subtitle}</p><p data-editor-entity="settings" data-editor-field={`education.${index}.description`}>{item.description}</p></article>)}
+              {settings.education.map((item, index) => <article key={`${item.year}-${item.title}`} className="education-item"><div><span data-editor-entity="settings" data-editor-field={`education.${index}.year`}>{item.year}</span>{item.current ? <span className="current-marker" data-editor-entity="settings" data-editor-field={`education.${index}.current`}>Current</span> : null}</div><h4 data-editor-entity="settings" data-editor-field={`education.${index}.title`}>{item.title}</h4><p className="education-subtitle" data-editor-entity="settings" data-editor-field={`education.${index}.subtitle`}>{item.subtitle}</p><p data-editor-entity="settings" data-editor-field={`education.${index}.description`}>{item.description}</p></article>)}
             </div>
             <div className="language-list">{settings.languages.map((language, index) => <div key={language.name}><span data-editor-entity="settings" data-editor-field={`languages.${index}.name`}>{language.name}</span><span data-editor-entity="settings" data-editor-field={`languages.${index}.level`}>{language.level}</span></div>)}</div>
           </div>
@@ -104,7 +104,7 @@ export function ProfileSection({ settings }: { settings: SiteSettingsData }) {
         {visibleTestimonials.length ? (
           <Reveal className="feedback-section" delay={0.05}>
             <div className="subsection-heading"><p className="section-index">Feedback</p><h3>Notes from people around the work</h3></div>
-            <div className="feedback-grid">{visibleTestimonials.map((item) => <blockquote key={`${item.author}-${item.quote}`} className="feedback-card"><p>“{item.quote}”</p><footer><strong>{item.author}</strong><span>{item.role}</span></footer></blockquote>)}</div>
+            <div className="feedback-grid">{visibleTestimonials.map((item) => <blockquote key={`${item.author}-${item.quote}`} className="feedback-card"><p data-editor-entity="settings" data-editor-field={`testimonials.${item.index}.quote`}>“{item.quote}”</p><footer><strong data-editor-entity="settings" data-editor-field={`testimonials.${item.index}.author`}>{item.author}</strong><span data-editor-entity="settings" data-editor-field={`testimonials.${item.index}.role`}>{item.role}</span></footer></blockquote>)}</div>
             <p className="feedback-note">Generalized community labels are preserved from the original portfolio. Use the visibility controls in /config to publish only feedback you can substantiate.</p>
           </Reveal>
         ) : null}

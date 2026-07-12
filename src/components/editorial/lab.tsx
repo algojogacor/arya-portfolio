@@ -21,7 +21,7 @@ export function LabSection({ settings, posts }: { settings: SiteSettingsData; po
               <div className="building-status"><span aria-hidden="true" /><span data-editor-entity="settings" data-editor-field={`currentBuilding.${index}.status`}>{item.status}</span></div>
               <h3 data-editor-entity="settings" data-editor-field={`currentBuilding.${index}.name`}>{item.name}</h3>
               <p data-editor-entity="settings" data-editor-field={`currentBuilding.${index}.description`}>{item.description}</p>
-              <ul className="stack-list">{item.tech.map((tech) => <li key={tech}>{tech}</li>)}</ul>
+              <ul className="stack-list">{item.tech.map((tech, techIndex) => <li key={tech} data-editor-entity="settings" data-editor-field={`currentBuilding.${index}.tech.${techIndex}`}>{tech}</li>)}</ul>
             </article>
           ))}
         </Reveal>
@@ -32,7 +32,7 @@ export function LabSection({ settings, posts }: { settings: SiteSettingsData; po
             <div className="now-list">{settings.nowFocus.map((item, index) => <article key={item.label}><h3 data-editor-entity="settings" data-editor-field={`nowFocus.${index}.label`}>{item.label}</h3><p data-editor-entity="settings" data-editor-field={`nowFocus.${index}.detail`}>{item.detail}</p></article>)}</div>
           </Reveal>
           <Reveal className="now-panel now-panel-vibe" delay={0.08}>
-            <div className="now-panel-heading"><p className="section-index">Current context</p><span>{settings.timezone}</span></div>
+            <div className="now-panel-heading"><p className="section-index">Current context</p><span data-editor-entity="settings" data-editor-field="timezone">{settings.timezone}</span></div>
             <div className="now-list">{settings.nowVibe.map((item, index) => <article key={item.label}><h3 data-editor-entity="settings" data-editor-field={`nowVibe.${index}.label`}>{item.label}</h3><p data-editor-entity="settings" data-editor-field={`nowVibe.${index}.detail`}>{item.detail}</p></article>)}</div>
           </Reveal>
         </div>
@@ -54,9 +54,9 @@ export function LabSection({ settings, posts }: { settings: SiteSettingsData; po
           <div className="notes-list">
             {posts.slice(0, 6).map((post) => (
               <Link href={`/notes/${post.slug}`} className="note-row" key={post.id}>
-                <span className="note-date">{post.date.replaceAll("-", ".")}</span>
+                <span className="note-date" data-editor-entity="post" data-editor-id={post.id} data-editor-field="date">{post.date.replaceAll("-", ".")}</span>
                 <span className="note-title" data-editor-entity="post" data-editor-id={post.id} data-editor-field="title">{post.title}</span>
-                <span className="note-category">{post.category} · {post.readingTime}</span>
+                <span className="note-category"><span data-editor-entity="post" data-editor-id={post.id} data-editor-field="category">{post.category}</span> · <span data-editor-entity="post" data-editor-id={post.id} data-editor-field="readingTime">{post.readingTime}</span></span>
                 <span className="note-arrow" aria-hidden="true">↗</span>
               </Link>
             ))}
