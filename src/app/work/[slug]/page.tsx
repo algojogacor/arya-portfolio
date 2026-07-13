@@ -14,7 +14,25 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const project = await getProjectBySlug(slug);
   if (!project) return {};
-  return { title: project.title, description: project.summary, alternates: { canonical: `/work/${project.slug}` }, openGraph: { title: project.title, description: project.summary, type: "article" } };
+  const url = `/work/${project.slug}`;
+  return {
+    title: project.title,
+    description: project.summary,
+    alternates: { canonical: url },
+    openGraph: {
+      title: project.title,
+      description: project.summary,
+      url,
+      type: "article",
+      ...(project.coverUrl ? { images: [{ url: project.coverUrl, alt: `${project.title} project cover` }] } : {}),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: project.title,
+      description: project.summary,
+      ...(project.coverUrl ? { images: [project.coverUrl] } : {}),
+    },
+  };
 }
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -44,7 +62,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
     operatingSystem: "Web",
     url: `${process.env.NEXT_PUBLIC_SITE_URL || "https://portfolio.aryariap.my.id"}/work/${project.slug}`,
     codeRepository: project.repositoryUrl || undefined,
-    author: { "@type": "Person", name: "Arya Rizky Ardhi Pratama" },
+    creator: { "@id": `${process.env.NEXT_PUBLIC_SITE_URL || "https://portfolio.aryariap.my.id"}/#person` },
   };
 
   return (

@@ -4,7 +4,7 @@ import { SiteFooter } from "@/components/editorial/site-footer";
 import { WritingArchive } from "@/components/editorial/writing-archive";
 import { getPosts } from "@/lib/content";
 
-export const metadata: Metadata = { title: "Writing Archive", description: "Notes on product systems, AI workflows, architecture, and experiments by Arya Rizky Ardhi Pratama.", alternates: { canonical: "/writing" } };
+export const metadata: Metadata = { title: "Writing", description: "Notes on product systems, AI workflows, architecture, and experiments by Arya Rizky Ardhi Pratama.", alternates: { canonical: "/writing" } };
 
 export default async function WritingArchivePage() {
   const posts = await getPosts();

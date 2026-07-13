@@ -14,7 +14,39 @@ import { BackToTop } from "@/components/editorial/back-to-top";
 import { getGuestbookEntries, getPosts, getProjects, getSettings } from "@/lib/content";
 import { databaseConfigured } from "@/lib/db";
 
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://portfolio.aryariap.my.id";
+const HOMEPAGE_TITLE = "Arya Rizky Ardhi Pratama | Web Developer & Product Builder";
+const HOMEPAGE_DESCRIPTION = "Official portfolio of Arya Rizky Ardhi Pratama (Arya Rizky), a web developer and product builder in Surabaya creating useful web products, AI workflows, and digital systems.";
+
+export const metadata: Metadata = {
+  title: HOMEPAGE_TITLE,
+  description: HOMEPAGE_DESCRIPTION,
+  alternates: { canonical: "/" },
+  openGraph: { title: HOMEPAGE_TITLE, description: HOMEPAGE_DESCRIPTION, url: SITE_URL, siteName: "Arya Rizky", type: "website" },
+  twitter: { card: "summary_large_image", title: HOMEPAGE_TITLE, description: HOMEPAGE_DESCRIPTION },
+};
+
+const entityGraph = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: `${SITE_URL}/`, name: "Arya Rizky", alternateName: ["Arya Rizky Ardhi Pratama", "Arya Rizky Portfolio"], publisher: { "@id": `${SITE_URL}/#person` } },
+    { "@type": "ProfilePage", "@id": `${SITE_URL}/#profile`, url: `${SITE_URL}/`, name: "Arya Rizky Ardhi Pratama", mainEntity: { "@id": `${SITE_URL}/#person` } },
+    {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#person`,
+      name: "Arya Rizky Ardhi Pratama",
+      alternateName: "Arya Rizky",
+      url: `${SITE_URL}/`,
+      mainEntityOfPage: { "@id": `${SITE_URL}/#profile` },
+      jobTitle: "Web Developer",
+      description: "Web developer and product builder in Surabaya creating useful web products, AI workflows, and digital systems.",
+      email: "mailto:aryarizkyardhipratama@gmail.com",
+      address: { "@type": "PostalAddress", addressLocality: "Surabaya", addressCountry: "Indonesia" },
+      sameAs: ["https://github.com/algojogacor", "https://www.linkedin.com/in/aryarizkyardhipratama/", "https://instagram.com/aryarizky04", "https://independent.academia.edu/zAryarizkyardhipratama"],
+      knowsAbout: ["Career-readiness systems", "Trustworthy AI workflows", "Retrieval-augmented generation", "Messaging systems", "Next.js", "Product engineering"],
+    },
+  ],
+};
 
 export default async function Home() {
   const [settings, projects, posts, guestbookEntries] = await Promise.all([
@@ -28,6 +60,7 @@ export default async function Home() {
 
   return (
     <main>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(entityGraph) }} />
       <ScrollProgress />
       <ChapterRail />
       <SiteHeader projects={projects} posts={posts} settings={settings} />

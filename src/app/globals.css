@@ -1920,7 +1920,7 @@ body {
 .footer-main { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(140px,.55fr) minmax(140px,.55fr); gap: clamp(40px,8vw,110px); padding-block: 66px; }
 .footer-identity { display: flex; gap: 22px; align-items: flex-start; }
 .footer-mark { color: #e59aad; font-family: var(--jp); font-size: 42px; line-height: 1; }
-.footer-identity strong { font-family: var(--display); font-size: clamp(31px,4vw,52px); font-weight: 400; line-height: .95; }
+.footer-identity strong, .footer-identity a { font-family: var(--display); font-size: clamp(31px,4vw,52px); font-weight: 400; line-height: .95; }
 .footer-identity p { max-width: 500px; margin: 16px 0 0; color: rgba(244,240,231,.52); }
 .footer-main nav { display: grid; align-content: start; gap: 8px; }
 .footer-main nav h2 { margin: 0 0 12px; color: #e59aad; font-family: var(--mono); font-size: 9px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
@@ -2230,4 +2230,11 @@ body {
   .hero-title {
     font-size: clamp(58px, 19vw, 64px);
   }
+}
+
+.hero-title-name {
+  font-size: clamp(38px, 8vw, 112px);
+  letter-spacing: 0;
+  text-indent: 0;
+  text-wrap: balance;
 }

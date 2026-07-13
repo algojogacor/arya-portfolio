@@ -28,11 +28,6 @@ export function EditorialHero({ settings }: { settings: SiteSettingsData }) {
       "--petal-width": `${width}px`,
     };
   });
-  const nameParts = settings.name.trim().split(/\s+/);
-  const subtitleName = nameParts[0]?.toLocaleUpperCase() === settings.heroTitle.trim().toLocaleUpperCase()
-    ? nameParts.slice(1).join(" ")
-    : settings.name;
-
   return (
     <section id="home" className="hero-section">
       <HeroAtmosphere />
@@ -52,8 +47,8 @@ export function EditorialHero({ settings }: { settings: SiteSettingsData }) {
 
         <Reveal className="hero-title-block">
           <p className="hero-overline" data-editor-entity="settings" data-editor-field="heroEyebrow">{settings.heroEyebrow}</p>
-          <h1 className="hero-title" data-editor-entity="settings" data-editor-field="heroTitle">{settings.heroTitle}</h1>
-          <p className="hero-full-name" data-editor-entity="settings" data-editor-field="name">{subtitleName || settings.name}</p>
+          <h1 className="hero-title hero-title-name" data-editor-entity="settings" data-editor-field="name">{settings.name}</h1>
+          <p className="hero-full-name" data-editor-entity="settings" data-editor-field="heroTitle">Web Developer &amp; Product Builder</p>
         </Reveal>
 
         <Reveal className="hero-introduction" delay={0.08}>

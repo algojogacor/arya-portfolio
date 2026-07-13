@@ -1,10 +1,14 @@
 import type { MetadataRoute } from "next";
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://portfolio.aryariap.my.id";
+
 export default function robots(): MetadataRoute.Robots {
-  const site = process.env.NEXT_PUBLIC_SITE_URL || "https://portfolio.aryariap.my.id";
   return {
-    rules: [{ userAgent: "*", allow: "/", disallow: ["/config", "/api/config"] }],
-    sitemap: `${site}/sitemap.xml`,
-    host: site,
+    rules: {
+      userAgent: "*",
+      allow: "/",
+      disallow: ["/config", "/api/config"],
+    },
+    sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }

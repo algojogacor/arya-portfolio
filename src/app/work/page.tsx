@@ -4,7 +4,7 @@ import { SiteFooter } from "@/components/editorial/site-footer";
 import { WorkArchive } from "@/components/editorial/work-archive";
 import { getProjects } from "@/lib/content";
 
-export const metadata: Metadata = { title: "Project Archive", description: "All published products and case studies by Arya Rizky Ardhi Pratama.", alternates: { canonical: "/work" } };
+export const metadata: Metadata = { title: "Projects", description: "Published web products and case studies by Arya Rizky Ardhi Pratama.", alternates: { canonical: "/work" } };
 
 export default async function WorkArchivePage() {
   const projects = await getProjects();

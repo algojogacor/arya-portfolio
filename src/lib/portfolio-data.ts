@@ -27,6 +27,7 @@ export type PortfolioProject = {
   featured: boolean;
   published: boolean;
   sortOrder: number;
+  updatedAt?: string;
 };
 
 export type PortfolioPost = {
@@ -41,6 +42,7 @@ export type PortfolioPost = {
   tags: string[];
   coverUrl?: string | null;
   published: boolean;
+  updatedAt?: string;
 };
 
 export type ExperienceItem = { role: string; organization: string; period: string };
@@ -329,7 +331,7 @@ export const fallbackTestimonials: TestimonialItem[] = [
 
 export const fallbackSettings: SiteSettingsData = {
   name: "Arya Rizky Ardhi Pratama",
-  heroEyebrow: "Independent developer · Surabaya",
+  heroEyebrow: "Web Developer & Product Builder · Surabaya",
   heroTitle: "ARYA",
   heroStatement: "I build practical software across career-readiness systems, messaging products, and web infrastructure.",
   heroDescription: "My work starts with a concrete problem, a constrained system, and the discipline to ship something people can actually use.",
@@ -343,13 +345,13 @@ export const fallbackSettings: SiteSettingsData = {
   profileSectionDescription: "A complete view of the person behind the products: practice, education, competition results, and the path that connects them.",
   profileKicker: "Builder first · systems-minded · product-aware",
   aboutTitle: "Builder first, technology second.",
-  aboutBody: "I am an independent developer from Surabaya and the solo founder of the JalaJO ecosystem. I work across product design, backend architecture, trustworthy AI-assisted workflows, messaging systems, and deployment — usually owning the complete path from first prototype to a running service. Alongside technology, I have competed in national science and engineering events and am continuing my studies at Universitas Airlangga's Faculty of Law.",
+  aboutBody: "I am Arya Rizky, a web developer and product builder from Surabaya and the solo founder of the JalaJO ecosystem. I work across product design, backend architecture, trustworthy AI-assisted workflows, messaging systems, and deployment — usually owning the complete path from first prototype to a running service. Alongside technology, I have competed in national science and engineering events and am continuing my studies at Universitas Airlangga's Faculty of Law.",
   availability: "Open to selected product collaborations, engineering work, open-source conversations, and ambitious problems with clear constraints.",
   skills: ["Product engineering", "Career-readiness systems", "Trustworthy AI workflows", "Next.js", "Messaging systems", "Infrastructure"],
   experience: [
     { role: "Solo founder", organization: "JalaJO ecosystem", period: "2024—Present" },
     { role: "Product creator", organization: "Laras", period: "2026—Present" },
-    { role: "Independent developer", organization: "Bots, platforms, and experiments", period: "2023—Present" },
+    { role: "Web developer", organization: "Bots, platforms, and experiments", period: "2023—Present" },
   ],
   signals: fallbackSignals,
   achievements: fallbackAchievements,
@@ -376,8 +378,8 @@ export const fallbackSettings: SiteSettingsData = {
   resumeUrl: null,
   contactTitle: "Have a problem worth building around?",
   contactBody: "Send a concise note about the product, constraint, system, or collaboration you are considering. I read every message myself.",
-  seoTitle: "Arya Rizky Ardhi Pratama — Independent Developer",
-  seoDescription: "Portfolio of Arya Rizky Ardhi Pratama: independent developer, creator of Laras, JalaJO founder, competition awardee, and Faculty of Law student in Surabaya.",
+  seoTitle: "Arya Rizky Ardhi Pratama | Web Developer & Product Builder",
+  seoDescription: "Official portfolio of Arya Rizky Ardhi Pratama (Arya Rizky), a web developer and product builder in Surabaya creating useful web products, AI workflows, and digital systems.",
 };
 
 export const fallbackProjects: PortfolioProject[] = [

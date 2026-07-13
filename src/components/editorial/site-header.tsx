@@ -27,9 +27,9 @@ export function SiteHeader({ projects, posts, settings }: { projects: PortfolioP
   return (
     <header className="site-header">
       <div className="shell header-inner">
-        <Link href="/" className="wordmark" aria-label="Arya portfolio home">
+        <Link href="/" className="wordmark" aria-label="Arya Rizky home">
           <span className="wordmark-mark">桜</span>
-          <span>ARYA / PORTFOLIO</span>
+          <span>ARYA RIZKY</span>
         </Link>
         <nav aria-label="Primary navigation" className="header-nav">
           {links.map(([label, href]) => <a key={href} href={href}>{label}</a>)}

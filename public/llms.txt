@@ -1,0 +1,38 @@
+# Arya Rizky — Web Developer & Product Builder
+
+> Official portfolio of Arya Rizky Ardhi Pratama (Arya Rizky), a web developer and product builder in Surabaya, Indonesia. Creator of Laras and founder of the JalaJO ecosystem. Focus areas: career-readiness systems, trustworthy AI workflows, retrieval-augmented generation (RAG), and messaging systems built on Next.js.
+
+## About
+
+- [Portfolio home](https://portfolio.aryariap.my.id/): The official portfolio of Arya Rizky Ardhi Pratama.
+- Location: Surabaya, Indonesia. Languages: Indonesian, Javanese, English.
+- Education: Faculty of Law, Universitas Airlangga; SMAN 16 Surabaya.
+- Recognition: 2nd Winner — IE Games 21st Edition (ITS); 2nd Place — BEPRO 2025; Juara Harapan 2 — OLKIM Unesa 2025.
+- Knows about: career-readiness systems, trustworthy AI workflows, retrieval-augmented generation, messaging systems, Next.js, product engineering.
+
+## Selected Work
+
+- [KontrakPaham](https://portfolio.aryariap.my.id/work/kontrakpaham): An Indonesian contract-analysis web application that accepts PDF, DOCX, or pasted text, identifies potentially harmful clauses, explains risk in plain language, and suggests actions before signing.
+- [GriyaLapor](https://portfolio.aryariap.my.id/work/griyalapor): An internal daily financial-recording application for the family PPOB business, covering transactions, expenses, categories, reports, and recurring operational calculations.
+- [Laras](https://portfolio.aryariap.my.id/work/laras): A bilingual career and opportunity readiness ecosystem that turns one verified profile into documents, application operations, interview preparation, English practice, and opportunity essays.
+- [JalaJO Ecosystem](https://portfolio.aryariap.my.id/work/jalajo-ecosystem): A six-application monorepo connecting a hub, forum, fact-checker, AI assistant, education product, and the main platform.
+- [StickerinAja](https://portfolio.aryariap.my.id/work/stickerinaja): A WhatsApp tool that turns text, images, crops, circles, and short videos into ready-to-send stickers.
+- [JalaBot](https://portfolio.aryariap.my.id/work/jalabot): An anonymous Telegram matchmaking experiment combining asynchronous sessions, persistent profiles, and assisted conversation prompts.
+- [Full project archive](https://portfolio.aryariap.my.id/work): All published products and case studies.
+
+## Writing
+
+- [Writing archive](https://portfolio.aryariap.my.id/writing): Notes on product systems, AI workflows, architecture, and experiments by Arya Rizky Ardhi Pratama.
+
+## Contact
+
+- Email: aryarizkyardhipratama@gmail.com
+- GitHub: https://github.com/algojogacor
+- LinkedIn: https://www.linkedin.com/in/aryarizkyardhipratama/
+- Instagram: https://instagram.com/aryarizky04
+- Academia.edu: https://independent.academia.edu/zAryarizkyardhipratama
+
+## Optional
+
+- [Sitemap](https://portfolio.aryariap.my.id/sitemap.xml)
+- [RSS feed](https://portfolio.aryariap.my.id/feed.xml)
