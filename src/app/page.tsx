@@ -10,6 +10,7 @@ import { SiteFooter } from "@/components/editorial/site-footer";
 import { SiteHeader } from "@/components/editorial/site-header";
 import { ScrollProgress } from "@/components/editorial/scroll-progress";
 import { ChapterRail } from "@/components/editorial/chapter-rail";
+import { BackToTop } from "@/components/editorial/back-to-top";
 import { getGuestbookEntries, getPosts, getProjects, getSettings } from "@/lib/content";
 import { databaseConfigured } from "@/lib/db";
 
@@ -38,6 +39,7 @@ export default async function Home() {
       <GuestbookSection settings={settings} entries={guestbookEntries} available={guestbookAvailable} />
       <ContactSection settings={settings} />
       <SiteFooter />
+      <BackToTop />
     </main>
   );
 }

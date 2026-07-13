@@ -835,6 +835,35 @@ main { overflow: clip; }
   transition: transform 80ms linear;
 }
 
+.back-to-top {
+  position: fixed;
+  right: clamp(16px, 3vw, 32px);
+  bottom: clamp(32px, 6vw, 64px);
+  z-index: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(23, 23, 20, 0.12);
+  transition: background 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+.back-to-top:hover {
+  background: var(--sakura-deep);
+  border-color: var(--sakura-deep);
+  color: var(--paper);
+  transform: translateY(-2px);
+}
+.back-to-top svg {
+  width: 20px;
+  height: 20px;
+}
+
 body {
   font-size: clamp(15px, .25vw + 14px, 17px);
   letter-spacing: -.006em;
@@ -1222,6 +1251,7 @@ body {
   .scroll-progress span { transition: none; }
   .hero-petals { display: none; }
   .work-visual:hover, .contact-action:hover, .recognition-item:hover { transform: none; }
+  .back-to-top:hover { transform: none; }
 }
 
 /* Mobile composition corrections from visual QA */
