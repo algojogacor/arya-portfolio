@@ -332,7 +332,7 @@ export const fallbackTestimonials: TestimonialItem[] = [
 export const fallbackSettings: SiteSettingsData = {
   name: "Arya Rizky Ardhi Pratama",
   heroEyebrow: "Web Developer & Product Builder · Surabaya",
-  heroTitle: "ARYA",
+  heroTitle: "Web Developer & Product Builder",
   heroStatement: "I build practical software across career-readiness systems, messaging products, and web infrastructure.",
   heroDescription: "My work starts with a concrete problem, a constrained system, and the discipline to ship something people can actually use.",
   heroArtworkUrl: "/sakura-hero-ink-wash.webp",

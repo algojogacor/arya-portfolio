@@ -10,6 +10,11 @@ import {
   type SiteSettingsData,
 } from "@/lib/portfolio-data";
 
+const PUBLIC_HERO_EYEBROW = "Web Developer & Product Builder · Surabaya";
+const PUBLIC_HERO_TITLE = "Web Developer & Product Builder";
+const PUBLIC_SEO_TITLE = "Arya Rizky Ardhi Pratama | Web Developer & Product Builder";
+const PUBLIC_SEO_DESCRIPTION = "Official portfolio of Arya Rizky Ardhi Pratama (Arya Rizky), a web developer and product builder in Surabaya creating useful web products, AI workflows, and digital systems.";
+
 function stringArray(value: unknown): string[] {
   return Array.isArray(value) ? value.filter((item): item is string => typeof item === "string") : [];
 }
@@ -36,13 +41,29 @@ function structuredArray<T>(value: unknown, fallback: T[]): T[] {
   }
 }
 
+function normalizePublicSettings(settings: SiteSettingsData): SiteSettingsData {
+  const normalizedAboutBody = settings.aboutBody.replace(/I am an independent developer/gi, "I am Arya Rizky, a web developer and product builder");
+  return {
+    ...settings,
+    heroEyebrow: PUBLIC_HERO_EYEBROW,
+    heroTitle: PUBLIC_HERO_TITLE,
+    aboutBody: /Arya Rizky/i.test(normalizedAboutBody) ? normalizedAboutBody : `I am Arya Rizky, a web developer and product builder in Surabaya. ${normalizedAboutBody}`,
+    experience: settings.experience.map((item) => ({
+      ...item,
+      role: item.role.replace(/independent developer/gi, "Web developer"),
+    })),
+    seoTitle: PUBLIC_SEO_TITLE,
+    seoDescription: PUBLIC_SEO_DESCRIPTION,
+  };
+}
+
 export async function getSettings(): Promise<SiteSettingsData> {
   noStore();
-  if (!databaseConfigured()) return fallbackSettings;
+  if (!databaseConfigured()) return normalizePublicSettings(fallbackSettings);
   try {
     const { data, error } = await getDatabase().from("SiteSettings").select("*").eq("id", "main").maybeSingle();
     if (error || !data) return fallbackSettings;
-    return {
+    return normalizePublicSettings({
       ...fallbackSettings,
       ...data,
       heroTitle: typeof data.heroTitle === "string" && data.heroTitle.trim() ? data.heroTitle : fallbackSettings.heroTitle,
@@ -63,11 +84,23 @@ export async function getSettings(): Promise<SiteSettingsData> {
       nowVibe: structuredArray(data.nowVibe, fallbackSettings.nowVibe),
       toolCategories: structuredArray(data.toolCategories, fallbackSettings.toolCategories),
       testimonials: structuredArray(data.testimonials, fallbackSettings.testimonials),
-    } as SiteSettingsData;
+    } as SiteSettingsData);
   } catch (error) {
     console.error("Falling back to bundled site settings", error);
-    return fallbackSettings;
+    return normalizePublicSettings(fallbackSettings);
   }
+}
+
+export async function getPublicSettings(): Promise<SiteSettingsData> {
+  const settings = await getSettings();
+  const { id: _id, createdAt: _createdAt, updatedAt: _updatedAt, heroTitle: _heroTitle, seoTitle: _seoTitle, seoDescription: _seoDescription, testimonials, ...publicSettings } = settings as SiteSettingsData & Record<string, unknown>;
+  return {
+    ...publicSettings,
+    heroTitle: PUBLIC_HERO_TITLE,
+    seoTitle: PUBLIC_SEO_TITLE,
+    seoDescription: PUBLIC_SEO_DESCRIPTION,
+    testimonials: testimonials.filter((item) => item.visible),
+  } as SiteSettingsData;
 }
 
 export async function getProjects(options?: { featuredOnly?: boolean; includeDrafts?: boolean }): Promise<PortfolioProject[]> {

@@ -52,6 +52,7 @@ export function EditorialHero({ settings }: { settings: SiteSettingsData }) {
         </Reveal>
 
         <Reveal className="hero-introduction" delay={0.08}>
+          <p className="hero-description hero-identity">I am Arya Rizky, a web developer and product builder in Surabaya.</p>
           <p className="hero-statement" data-editor-entity="settings" data-editor-field="heroStatement">{settings.heroStatement}</p>
           <p className="hero-description" data-editor-entity="settings" data-editor-field="heroDescription">{settings.heroDescription}</p>
         </Reveal>

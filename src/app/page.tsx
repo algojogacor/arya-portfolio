@@ -11,33 +11,34 @@ import { SiteHeader } from "@/components/editorial/site-header";
 import { ScrollProgress } from "@/components/editorial/scroll-progress";
 import { ChapterRail } from "@/components/editorial/chapter-rail";
 import { BackToTop } from "@/components/editorial/back-to-top";
-import { getGuestbookEntries, getPosts, getProjects, getSettings } from "@/lib/content";
+import { getGuestbookEntries, getPosts, getProjects, getPublicSettings } from "@/lib/content";
 import { databaseConfigured } from "@/lib/db";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://portfolio.aryariap.my.id";
+const SITE_ORIGIN = (process.env.NEXT_PUBLIC_SITE_URL || "https://portfolio.aryariap.my.id").replace(/\/+$/, "");
+const SITE_URL = `${SITE_ORIGIN}/`;
 const HOMEPAGE_TITLE = "Arya Rizky Ardhi Pratama | Web Developer & Product Builder";
 const HOMEPAGE_DESCRIPTION = "Official portfolio of Arya Rizky Ardhi Pratama (Arya Rizky), a web developer and product builder in Surabaya creating useful web products, AI workflows, and digital systems.";
 
 export const metadata: Metadata = {
   title: HOMEPAGE_TITLE,
   description: HOMEPAGE_DESCRIPTION,
-  alternates: { canonical: "/" },
-  openGraph: { title: HOMEPAGE_TITLE, description: HOMEPAGE_DESCRIPTION, url: SITE_URL, siteName: "Arya Rizky", type: "website" },
-  twitter: { card: "summary_large_image", title: HOMEPAGE_TITLE, description: HOMEPAGE_DESCRIPTION },
+  alternates: { canonical: SITE_URL },
+  openGraph: { title: HOMEPAGE_TITLE, description: HOMEPAGE_DESCRIPTION, url: SITE_URL, siteName: "Arya Rizky", type: "website", images: [{ url: `${SITE_URL}og-image.png`, width: 1344, height: 768, alt: HOMEPAGE_TITLE }] },
+  twitter: { card: "summary_large_image", title: HOMEPAGE_TITLE, description: HOMEPAGE_DESCRIPTION, images: [{ url: `${SITE_URL}og-image.png`, alt: HOMEPAGE_TITLE }] },
 };
 
 const entityGraph = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "WebSite", "@id": `${SITE_URL}/#website`, url: `${SITE_URL}/`, name: "Arya Rizky", alternateName: ["Arya Rizky Ardhi Pratama", "Arya Rizky Portfolio"], publisher: { "@id": `${SITE_URL}/#person` } },
-    { "@type": "ProfilePage", "@id": `${SITE_URL}/#profile`, url: `${SITE_URL}/`, name: "Arya Rizky Ardhi Pratama", mainEntity: { "@id": `${SITE_URL}/#person` } },
+    { "@type": "WebSite", "@id": `${SITE_URL}#website`, url: SITE_URL, name: "Arya Rizky", alternateName: ["Arya Rizky Ardhi Pratama", "Arya Rizky Portfolio"], publisher: { "@id": `${SITE_URL}#person` } },
+    { "@type": "ProfilePage", "@id": `${SITE_URL}#profile`, url: SITE_URL, name: "Arya Rizky Ardhi Pratama", mainEntity: { "@id": `${SITE_URL}#person` } },
     {
       "@type": "Person",
-      "@id": `${SITE_URL}/#person`,
+      "@id": `${SITE_URL}#person`,
       name: "Arya Rizky Ardhi Pratama",
       alternateName: "Arya Rizky",
-      url: `${SITE_URL}/`,
-      mainEntityOfPage: { "@id": `${SITE_URL}/#profile` },
+      url: SITE_URL,
+      mainEntityOfPage: { "@id": `${SITE_URL}#profile` },
       jobTitle: "Web Developer",
       description: "Web developer and product builder in Surabaya creating useful web products, AI workflows, and digital systems.",
       email: "mailto:aryarizkyardhipratama@gmail.com",
@@ -50,7 +51,7 @@ const entityGraph = {
 
 export default async function Home() {
   const [settings, projects, posts, guestbookEntries] = await Promise.all([
-    getSettings(),
+    getPublicSettings(),
     getProjects(),
     getPosts(),
     getGuestbookEntries({ limit: 8 }),
