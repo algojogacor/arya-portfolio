@@ -110,8 +110,8 @@ export type SiteSettingsData = {
 
 export const fallbackSignals: PortfolioSignal[] = [
   { value: "06", label: "Active projects", detail: "Published products spanning legal technology, family-business operations, career-readiness systems, and independent software." },
-  { value: "05", label: "Laras verticals", detail: "Document creation, application tracking, interview preparation, English practice, and opportunity essays share one living profile." },
-  { value: "9,842", label: "RAG vectors", detail: "Two years of conversational data used to preserve context, register, and Surabaya speech patterns." },
+  { value: "04", label: "Problem domains", detail: "Legal technology, public-service reporting, career readiness, and conversational AI—each shaped around a concrete workflow and real constraints." },
+  { value: "01", label: "Build principle", detail: "Start with the human problem, make the system understandable, and ship something useful enough for people to return to." },
   { value: "03", label: "Competition placements", detail: "National-level recognition across industrial engineering, biomedical engineering, and chemistry." },
 ];
 

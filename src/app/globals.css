@@ -2238,3 +2238,103 @@ body {
   text-indent: 0;
   text-wrap: balance;
 }
+
+/* Final type rhythm: keep the hero confident, readable, and consistent across viewports. */
+body {
+  font-synthesis: none;
+}
+
+.hero-title-block {
+  width: min(980px, 88vw);
+  margin-top: 12px;
+}
+
+.hero-overline {
+  margin-bottom: 18px;
+  font-size: 10px;
+  letter-spacing: .24em;
+  line-height: 1.4;
+}
+
+.hero-title-name {
+  max-width: 980px;
+  margin-inline: auto;
+  font-size: clamp(54px, 8vw, 116px);
+  line-height: .92;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+
+.hero-full-name {
+  margin-top: 20px;
+  font-family: var(--body);
+  font-size: clamp(12px, 1.15vw, 16px);
+  font-weight: 600;
+  letter-spacing: .18em;
+  line-height: 1.45;
+}
+
+.hero-introduction {
+  width: min(800px, 88vw);
+  margin-top: 42px;
+}
+
+.hero-summary {
+  max-width: 50ch;
+  margin: 0 auto;
+  font-family: var(--body);
+  font-size: clamp(22px, 1.65vw, 28px);
+  font-weight: 400;
+  line-height: 1.52;
+  letter-spacing: 0;
+  text-wrap: pretty;
+}
+
+.hero-summary span {
+  display: inline;
+  font-weight: 400;
+}
+
+@media (max-width: 720px) {
+  .hero-title-block {
+    width: min(100%, 380px);
+    margin-top: 4px;
+  }
+
+  .hero-overline {
+    margin-bottom: 14px;
+    font-size: 7px;
+    letter-spacing: .17em;
+  }
+
+  .hero-title-name {
+    font-size: clamp(52px, 17.5vw, 78px);
+    line-height: .94;
+    letter-spacing: -.035em;
+  }
+
+  .hero-full-name {
+    max-width: 30ch;
+    margin: 16px auto 0;
+    font-size: 10px;
+    letter-spacing: .13em;
+    line-height: 1.5;
+  }
+
+  .hero-introduction {
+    width: min(100%, 360px);
+    margin-top: 34px;
+  }
+
+  .hero-summary {
+    max-width: 34ch;
+    font-size: 17px;
+    line-height: 1.6;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero-title-name { font-size: 50px; }
+  .hero-introduction { margin-top: 28px; }
+  .hero-summary { font-size: 16px; }
+}
