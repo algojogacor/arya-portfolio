@@ -447,3 +447,89 @@
 .jasa-hero-grid { align-items: start; }
 .jasa-ticket-wrap { margin-top: 46px; }
 @media (max-width: 560px) { .jasa-hero h1 { font-size: clamp(42px, 13vw, 58px); } }
+
+/* Revisi 2026-12-13: masukan analisis Gemini yang layak pakai.
+   FAQ polos, kontras AA untuk teks kecil di atas oranye/hijau,
+   CTA mobile sticky bar, tap target wordmark. */
+
+/* 3. FAQ berlatar polos, jeda visual tenang untuk membaca jawaban */
+#faq { background: var(--nota); border-top: 3px solid var(--tinta); }
+
+/* 4. Kontras: putih di #f4511e hanya 3.48:1, gagal AA teks normal.
+   Teks kecil memakai oranye gelap #c93a10 (putih 5.13:1);
+   oranye terang tetap untuk display besar dan dekorasi. */
+.jasa-btn-primary, .jasa-btn-light { background: var(--oranye-gelap); }
+.jasa-label-light { background: var(--oranye-gelap); }
+.jasa-header .wordmark { min-height: 44px; }
+.jasa-header .wordmark-mark { background: var(--oranye-gelap); }
+.jasa-chip.is-active { background: var(--oranye-gelap); }
+.jasa-chip.is-active span { color: #fff; }
+.jasa-step-num { background: var(--oranye-gelap); }
+.jasa-faq-item[open] summary::after { background: var(--oranye-gelap); }
+.jasa-closing { background: var(--oranye-gelap); }
+.jasa-closing p:not(.jasa-label) { color: #fff3ea; }
+.jasa-wa-float { background: #14703a; }
+.jasa-nota-rekomendasi {
+  margin: -6px 0 20px; font-size: 14.5px; font-weight: 600;
+  line-height: 1.65; color: #3a352d;
+}
+
+/* 2. CTA mobile sticky bar, muncul setelah hero */
+.jasa-cta-bar { display: none; }
+@media (max-width: 768px) {
+  .jasa-wa-float { display: none; }
+  .jasa-cta-bar {
+    position: fixed; inset-inline: 0; bottom: 0; z-index: 60;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    min-height: 64px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: var(--nota); border-top: 3px solid var(--tinta);
+    box-shadow: 0 -6px 0 rgba(20, 18, 16, .18);
+    transform: translateY(110%); visibility: hidden;
+    transition: transform .28s ease, visibility .28s;
+  }
+  .jasa-cta-bar.is-visible { transform: translateY(0); visibility: visible; }
+  .jasa-cta-bar-info {
+    display: grid; gap: 2px; font-weight: 800; font-size: 15px; line-height: 1.25;
+  }
+  .jasa-cta-bar-info small {
+    font-family: var(--mono-jasa); font-size: 11px; font-weight: 700;
+    letter-spacing: .06em; text-transform: uppercase; color: var(--oranye-gelap);
+  }
+  .jasa-cta-bar-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 48px; padding: 10px 18px; flex: none;
+    background: #14703a; color: #fff; border: 3px solid var(--tinta);
+    box-shadow: 4px 4px 0 var(--tinta);
+    font-family: var(--mono-jasa); font-size: 11px; font-weight: 700;
+    letter-spacing: .08em; text-transform: uppercase;
+  }
+  .jasa-footer { padding-bottom: calc(118px + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jasa-cta-bar { transition: none; }
+}
+
+/* Adegan SVG etalase bergerak: motif sendiri (etalase toko, nota
+   order, label BUKA), bukan objek referensi. Loop halus + steps
+   ala stempel; berhenti total saat prefers-reduced-motion. */
+.jasa-etalase {
+  display: block; width: min(560px, 100%); height: auto; aspect-ratio: 560 / 320;
+  margin-top: 40px;
+}
+.etalase-bars rect { transform-origin: center bottom; transform-box: fill-box; animation: etalase-bar 1.6s steps(4, end) infinite alternate; }
+.etalase-bars rect:nth-child(2) { animation-duration: 1.25s; }
+.etalase-bars rect:nth-child(3) { animation-duration: 1.85s; }
+.etalase-bars rect:nth-child(4) { animation-duration: 1.4s; }
+.etalase-bars rect:nth-child(5) { animation-duration: 1.7s; }
+@keyframes etalase-bar { from { transform: scaleY(.45); } to { transform: scaleY(1); } }
+.etalase-lamp { transform-origin: center; transform-box: fill-box; animation: etalase-lamp 2.2s ease-in-out infinite; }
+@keyframes etalase-lamp { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.35); opacity: .65; } }
+.etalase-receipt { animation: etalase-receipt 4.4s ease-in-out infinite; }
+@keyframes etalase-receipt { 0%, 100% { transform: translateY(-10px); } 45%, 65% { transform: translateY(8px); } }
+.etalase-tag { transform-origin: 466px 274px; animation: etalase-tag 3.6s ease-in-out infinite; }
+@keyframes etalase-tag { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(4deg); } }
+.etalase-awning { animation: etalase-awning 5s ease-in-out infinite; }
+@keyframes etalase-awning { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+@media (prefers-reduced-motion: reduce) {
+  .etalase-bars rect, .etalase-lamp, .etalase-receipt, .etalase-tag, .etalase-awning { animation: none; }
+}

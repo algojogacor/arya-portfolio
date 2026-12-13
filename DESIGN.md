@@ -33,3 +33,9 @@ nyambung ke dunia UMKM dan PPOB Wonoboyo, tempat Arya bekerja.
 - Mobile 320 sampai 420px: satu kolom, target sentuh minimal 44px,
   tidak ada overflow horizontal.
 - Canonical https://jasa.aryariap.my.id/ (satu konstanta PAGE_URL).
+- Revisi 2026-12-13: FAQ berlatar polos; teks kecil di atas oranye
+  memakai oranye gelap #c93a10 (putih 5.13:1, AA), oranye terang
+  #f4511e hanya display besar/dekorasi; CTA mobile sticky bar
+  setelah hero (desktop tetap tombol melayang); adegan SVG
+  etalase bergerak (bar order steps, lampu, nota, label BUKA)
+  transform/opacity saja, berhenti saat prefers-reduced-motion.

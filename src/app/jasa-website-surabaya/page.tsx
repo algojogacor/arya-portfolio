@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowDown, ArrowUpRight, Check, Mail, MapPin, MessageCircle } from "lucide-react";
 import { Reveal } from "@/components/editorial/reveal";
 import { Estimator } from "./estimator";
+import { CtaBar } from "./cta-bar";
 import "./jasa.css";
 
 const PAGE_URL = "https://jasa.aryariap.my.id/";
@@ -282,6 +283,40 @@ export default function JasaWebsiteSurabayaPage() {
                 <p>Website usaha itu etalase yang buka 24 jam. Saya bantu rapikan etalasenya, Anda fokus jualan.</p>
                 <span>Arya, pembuatnya langsung</span>
               </div>
+              <svg className="jasa-etalase" viewBox="0 0 560 320" role="img" aria-label="Ilustrasi etalase toko online yang buka dan menerima pesanan">
+                <rect x="70" y="86" width="360" height="196" fill="#fffaf0" stroke="#141210" strokeWidth="5" />
+                <g className="etalase-awning">
+                  <path d="M52 92 L448 92 L428 140 L72 140 Z" fill="#c93a10" stroke="#141210" strokeWidth="5" />
+                  <path d="M116 92 L104 140 M180 92 L172 140 M244 92 L240 140 M308 92 L308 140 M372 92 L380 140" stroke="#f6ecd9" strokeWidth="17" />
+                  <path d="M52 92 L448 92 L428 140 L72 140 Z" fill="none" stroke="#141210" strokeWidth="5" />
+                </g>
+                <rect x="104" y="34" width="302" height="46" fill="#141210" />
+                <text x="255" y="66" textAnchor="middle" fontFamily="Archivo, Arial, sans-serif" fontWeight="900" fontSize="24" letterSpacing="2" fill="#f6ecd9">ETALASE ONLINE</text>
+                <circle className="etalase-lamp" cx="392" cy="57" r="13" fill="#f4511e" stroke="#141210" strokeWidth="4" />
+                <rect x="98" y="162" width="196" height="92" fill="#efe0c3" stroke="#141210" strokeWidth="4" />
+                <g className="etalase-bars" fill="#c93a10">
+                  <rect x="122" y="196" width="18" height="44" />
+                  <rect x="154" y="182" width="18" height="58" />
+                  <rect x="186" y="204" width="18" height="36" />
+                  <rect x="218" y="174" width="18" height="66" />
+                  <rect x="250" y="190" width="18" height="50" />
+                </g>
+                <line x1="108" y1="240" x2="284" y2="240" stroke="#141210" strokeWidth="4" />
+                <rect x="322" y="162" width="76" height="120" fill="#141210" />
+                <circle cx="382" cy="224" r="6" fill="#f6ecd9" />
+                <g className="etalase-receipt">
+                  <rect x="452" y="120" width="78" height="118" fill="#fffaf0" stroke="#141210" strokeWidth="4" />
+                  <path d="M466 146 H516 M466 168 H516 M466 190 H498" stroke="#5c554b" strokeWidth="6" />
+                  <text x="491" y="222" textAnchor="middle" fontFamily="Space Mono, monospace" fontWeight="700" fontSize="15" fill="#c93a10">ORDER</text>
+                </g>
+                <g transform="translate(0,-16)"><g className="etalase-tag">
+                  <path d="M452 252 L512 252 L530 274 L512 296 L452 296 Z" fill="#ffe08a" stroke="#141210" strokeWidth="4" />
+                  <circle cx="466" cy="274" r="5" fill="#fffaf0" stroke="#141210" strokeWidth="3" />
+                  <text x="494" y="281" textAnchor="middle" fontFamily="Space Mono, monospace" fontWeight="700" fontSize="14" fill="#141210">BUKA</text>
+                </g></g>
+                <line x1="34" y1="282" x2="536" y2="282" stroke="#141210" strokeWidth="6" />
+                <path d="M70 300 H150 M210 300 H330 M390 300 H500" stroke="#141210" strokeWidth="4" strokeDasharray="14 12" />
+              </svg>
             </Reveal>
 
             <Reveal className="jasa-ticket-wrap" delay={0.08}>
@@ -566,6 +601,7 @@ export default function JasaWebsiteSurabayaPage() {
         <MessageCircle size={20} aria-hidden="true" />
         <span>Konsultasi gratis</span>
       </a>
+      <CtaBar href={WHATSAPP} />
     </div>
   );
 }

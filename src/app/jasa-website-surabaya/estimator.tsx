@@ -10,6 +10,13 @@ const jenisOptions = [
   { id: "fitur-khusus", label: "Fitur khusus", note: "Formulir, dashboard, pencatatan" },
 ] as const;
 
+const rekomendasi: Record<(typeof jenisOptions)[number]["id"], string> = {
+  "company-profile": "Company profile ringkas: profil, layanan, galeri, dan kontak dalam satu alamat yang rapi.",
+  "landing-page": "Landing page fokus: satu penawaran, bukti singkat, dan tombol WhatsApp yang jelas.",
+  katalog: "Katalog yang mudah dicari: daftar produk/jasa, foto, harga, dan tombol pesan per item.",
+  "fitur-khusus": "Website dengan fitur khusus: kita petakan dulu alurnya sebelum harga final disepakati.",
+};
+
 const kebutuhanOptions = [
   { id: "domain-hosting", label: "Belum punya domain dan hosting" },
   { id: "materi", label: "Materi foto dan tulisan belum lengkap" },
@@ -30,13 +37,14 @@ export function Estimator() {
       "Halo Arya, saya mau konsultasi jasa pembuatan website.",
       "",
       `Jenis website: ${jenisLabel}`,
+      `Rekomendasi awal: ${rekomendasi[jenis]}`,
       kebutuhanLabels.length ? `Kebutuhan: ${kebutuhanLabels.join("; ")}` : "Kebutuhan: belum ditentukan",
       usaha.trim() ? `Usaha saya: ${usaha.trim()}` : null,
       "",
       "Saya lihat harga mulai Rp800.000. Boleh dibantu perkiraan biayanya?",
     ].filter(Boolean);
     return `https://wa.me/6289505630895?text=${encodeURIComponent(lines.join("\n"))}`;
-  }, [jenisLabel, kebutuhanLabels, usaha]);
+  }, [jenis, jenisLabel, kebutuhanLabels, usaha]);
 
   function toggleKebutuhan(id: string) {
     setKebutuhan((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
@@ -91,8 +99,10 @@ export function Estimator() {
 
       <aside className="jasa-nota" aria-live="polite" aria-label="Ringkasan pesanan">
         <p className="jasa-nota-head">
-          <ReceiptText size={17} aria-hidden="true" /> Nota perkiraan
+          <ReceiptText size={17} aria-hidden="true" />
+          {usaha.trim() ? `Nota perkiraan untuk ${usaha.trim()}` : "Nota perkiraan"}
         </p>
+        <p className="jasa-nota-rekomendasi">{rekomendasi[jenis]}</p>
         <dl>
           <div>
             <dt>Jenis</dt>
