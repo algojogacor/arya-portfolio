@@ -2,15 +2,15 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 const SITE_URL = `${(process.env.NEXT_PUBLIC_SITE_URL || "https://portfolio.aryariap.my.id").replace(/\/+$/, "")}/`;
-const SITE_TITLE = "Arya Rizky Ardhi Pratama | Web Developer & Product Builder";
-const SITE_DESCRIPTION = "Official portfolio of Arya Rizky Ardhi Pratama (Arya Rizky), a web developer and product builder in Surabaya creating useful web products, AI workflows, and digital systems.";
+const SITE_TITLE = "Arya Rizky Ardhi Pratama | Product Builder, Legal Tech & Web Developer — Surabaya";
+const SITE_DESCRIPTION = "Arya Rizky Ardhi Pratama adalah product builder dari Surabaya dan mahasiswa Fakultas Hukum Universitas Airlangga (UNAIR) yang membangun legal tech dan produk web; ia juga menerima proyek freelance website untuk bisnis dan UMKM.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: SITE_TITLE, template: "%s | Arya Rizky" },
   description: SITE_DESCRIPTION,
   applicationName: "Arya Rizky",
-  keywords: ["Arya Rizky Ardhi Pratama", "Arya Rizky", "Arya Rizky web developer", "Arya Rizky developer", "Arya Rizky portfolio", "Arya Rizky Surabaya", "Laras", "KontrakPaham", "GriyaLapor", "Next.js"],
+  keywords: ["Arya Rizky Ardhi Pratama", "Arya Rizky", "Arya UNAIR", "Arya Rizky UNAIR", "Arya developer", "Arya dev", "Arya Rizky web developer", "Arya Rizky developer", "Arya Rizky portfolio", "Arya Rizky Surabaya", "mahasiswa FH UNAIR", "legal tech Indonesia", "jasa website Surabaya", "Laras", "KontrakPaham", "GriyaLapor", "Next.js"],
   authors: [{ name: "Arya Rizky Ardhi Pratama", url: SITE_URL }],
   creator: "Arya Rizky Ardhi Pratama",
   alternates: {

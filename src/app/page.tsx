@@ -16,8 +16,8 @@ import { databaseConfigured } from "@/lib/db";
 
 const SITE_ORIGIN = (process.env.NEXT_PUBLIC_SITE_URL || "https://portfolio.aryariap.my.id").replace(/\/+$/, "");
 const SITE_URL = `${SITE_ORIGIN}/`;
-const HOMEPAGE_TITLE = "Arya Rizky Ardhi Pratama | Web Developer & Product Builder";
-const HOMEPAGE_DESCRIPTION = "Official portfolio of Arya Rizky Ardhi Pratama (Arya Rizky), a web developer and product builder in Surabaya creating useful web products, AI workflows, and digital systems.";
+const HOMEPAGE_TITLE = "Arya Rizky Ardhi Pratama | Product Builder, Legal Tech & Web Developer — Surabaya";
+const HOMEPAGE_DESCRIPTION = "Arya Rizky Ardhi Pratama adalah product builder dari Surabaya dan mahasiswa Fakultas Hukum Universitas Airlangga (UNAIR) yang membangun legal tech dan produk web; ia juga menerima proyek freelance website untuk bisnis dan UMKM.";
 
 export const metadata: Metadata = {
   title: HOMEPAGE_TITLE,
@@ -39,12 +39,13 @@ const entityGraph = {
       alternateName: "Arya Rizky",
       url: SITE_URL,
       mainEntityOfPage: { "@id": `${SITE_URL}#profile` },
-      jobTitle: "Web Developer",
-      description: "Web developer and product builder in Surabaya creating useful web products, AI workflows, and digital systems.",
+      jobTitle: "Product Builder",
+      affiliation: { "@type": "CollegeOrUniversity", name: "Universitas Airlangga", alternateName: "UNAIR" },
+      description: "Product builder dari Surabaya dan mahasiswa Fakultas Hukum Universitas Airlangga (UNAIR) yang membangun legal tech dan produk web; menerima proyek freelance website untuk bisnis dan UMKM.",
       email: "mailto:aryarizkyardhipratama@gmail.com",
       address: { "@type": "PostalAddress", addressLocality: "Surabaya", addressCountry: "Indonesia" },
-      sameAs: ["https://github.com/algojogacor", "https://www.linkedin.com/in/aryarizkyardhipratama/", "https://instagram.com/aryarizky04", "https://independent.academia.edu/zAryarizkyardhipratama"],
-      knowsAbout: ["Career-readiness systems", "Trustworthy AI workflows", "Retrieval-augmented generation", "Messaging systems", "Next.js", "Product engineering"],
+      sameAs: ["https://aryariap.my.id", "https://kontrakpaham.aryariap.my.id", "https://github.com/algojogacor", "https://www.linkedin.com/in/aryarizkyardhipratama/", "https://instagram.com/aryarizky04", "https://independent.academia.edu/zAryarizkyardhipratama"],
+      knowsAbout: ["Legal technology", "Law", "Web development", "Career-readiness systems", "Trustworthy AI workflows", "Retrieval-augmented generation", "Messaging systems", "Next.js", "Product engineering"],
     },
   ],
 };
