@@ -97,7 +97,7 @@ export function Estimator() {
         </label>
       </div>
 
-      <aside className="jasa-nota" aria-live="polite" aria-label="Ringkasan pesanan">
+      <aside className="jasa-nota" aria-label="Ringkasan pesanan">
         <p className="jasa-nota-head">
           <ReceiptText size={17} aria-hidden="true" />
           {usaha.trim() ? `Nota perkiraan untuk ${usaha.trim()}` : "Nota perkiraan"}

@@ -208,6 +208,11 @@ const jsonLd = {
         url: "https://portfolio.aryariap.my.id/",
         email: EMAIL,
         affiliation: { "@type": "CollegeOrUniversity", name: "Universitas Airlangga" },
+        telephone: "+62-895-0563-0895",
+        sameAs: [
+          "https://github.com/algojogacor",
+          "https://www.linkedin.com/in/aryarizkyardhipratama/",
+        ],
       },
       areaServed: { "@type": "City", name: "Surabaya" },
       offers: {
@@ -263,9 +268,10 @@ export default function JasaWebsiteSurabayaPage() {
                 Website usaha Anda, dibuat oleh <span className="jasa-underline">pembuatnya</span> langsung.
               </h1>
               <p className="jasa-lede">
-                Saya Arya Rizky Ardhi Pratama, product builder dari Surabaya dan mahasiswa Fakultas Hukum
-                Universitas Airlangga. Saya membantu usaha punya website yang rapi, cepat dibuka, dan mudah
-                ditemukan calon pelanggan di Google, tanpa perantara dan tanpa bahasa teknis yang membingungkan.
+                Saya Arya Rizky Ardhi Pratama, mahasiswa Fakultas Hukum Universitas Airlangga yang membangun
+                produk web dan membantu operasional PPOB Wonoboyo, usaha pembayaran keluarga di Surabaya.
+                Website Anda saya kerjakan sendiri, dari konsultasi pertama sampai rilis, dengan bahasa
+                sehari-hari, bukan bahasa brosur agensi.
               </p>
               <div className="jasa-hero-actions">
                 <a className="jasa-btn jasa-btn-primary" href={WHATSAPP} target="_blank" rel="noreferrer">
@@ -279,11 +285,7 @@ export default function JasaWebsiteSurabayaPage() {
                 <MapPin size={14} aria-hidden="true" /> Berbasis di Surabaya, melayani juga jarak jauh.
                 Chat dibalas saya sendiri, bukan admin atau bot.
               </p>
-              <div className="jasa-sticky-note">
-                <p>Website usaha itu etalase yang buka 24 jam. Saya bantu rapikan etalasenya, Anda fokus jualan.</p>
-                <span>Arya, pembuatnya langsung</span>
-              </div>
-              <svg className="jasa-etalase" viewBox="0 0 560 320" role="img" aria-label="Ilustrasi etalase toko online yang buka dan menerima pesanan">
+              <svg className="jasa-etalase" viewBox="0 0 560 320" aria-hidden="true" focusable="false">
                 <rect x="70" y="86" width="360" height="196" fill="#fffaf0" stroke="#141210" strokeWidth="5" />
                 <g className="etalase-awning">
                   <path d="M52 92 L448 92 L428 140 L72 140 Z" fill="#c93a10" stroke="#141210" strokeWidth="5" />
@@ -344,7 +346,7 @@ export default function JasaWebsiteSurabayaPage() {
               <span key={copy} className="jasa-strip-group">
                 {["Company profile", "Landing page", "Katalog produk", "Website klinik dan sekolah", "Formulir pemesanan", "Dashboard usaha"].map(
                   (item) => (
-                    <span key={item} className="jasa-strip-item">{item}<i>桜</i></span>
+                    <span key={item} className="jasa-strip-item">{item}<i aria-hidden="true">/</i></span>
                   ),
                 )}
               </span>
@@ -426,11 +428,12 @@ export default function JasaWebsiteSurabayaPage() {
         <section id="estimator" className="jasa-section jasa-section-estimator">
           <div className="shell">
             <Reveal>
-              <p className="jasa-label">03 · Coba hitung sendiri</p>
-              <h2 className="jasa-h2">Isi nota ini, langsung terkirim.</h2>
+              <p className="jasa-label">03 · Susun kebutuhan</p>
+              <h2 className="jasa-h2">Pilih kebutuhan Anda, ringkasannya langsung terkirim.</h2>
               <p className="jasa-section-lede">
-                Pilih jenis website dan kebutuhan Anda. Ringkasannya berubah saat itu juga dan bisa
-                dikirim ke WhatsApp saya sebagai bahan konsultasi. Tidak ada harga karangan di sini.
+                Ini bukan kalkulator harga. Pilih jenis website dan kebutuhan Anda, lalu kirim
+                ringkasannya ke WhatsApp saya sebagai bahan konsultasi. Harga mulai tetap Rp800.000;
+                angka finalnya saya hitungkan setelah tahu kebutuhan Anda, bukan ditebak alat ini.
               </p>
             </Reveal>
             <Reveal delay={0.05}>
