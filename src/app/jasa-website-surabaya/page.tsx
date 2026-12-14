@@ -241,7 +241,7 @@ export default function JasaWebsiteSurabayaPage() {
       <header className="jasa-header">
         <div className="shell jasa-header-inner">
           <Link href="/" className="wordmark" aria-label="Kembali ke portfolio Arya Rizky">
-            <span className="wordmark-mark" aria-hidden="true">桜</span>
+            <span className="wordmark-mark" aria-hidden="true">AR</span>
             <span>ARYA RIZKY</span>
           </Link>
           <nav aria-label="Navigasi halaman jasa" className="jasa-nav">
@@ -260,7 +260,7 @@ export default function JasaWebsiteSurabayaPage() {
       <main>
         <section className="jasa-hero">
           <span className="jasa-hero-ghost" aria-hidden="true">JASA WEBSITE</span>
-          <span className="jasa-hero-vertical" aria-hidden="true">Etalase digital · Surabaya · sejak konsultasi pertama</span>
+          <span className="jasa-hero-vertical" aria-hidden="true">Surabaya · dikerjakan sendiri · konsultasi via WhatsApp</span>
           <div className="shell jasa-hero-grid">
             <Reveal className="jasa-hero-copy">
               <p className="jasa-label">Jasa website · Surabaya · untuk bisnis dan UMKM</p>
@@ -327,7 +327,8 @@ export default function JasaWebsiteSurabayaPage() {
                 <p className="jasa-ticket-price">Rp800.000</p>
                 <p className="jasa-ticket-sub">untuk website sederhana, disepakati tertulis sebelum mulai</p>
                 <ul className="jasa-ticket-list">
-                  <li><Check size={15} aria-hidden="true" /> DP 50%, sisanya setelah website rilis</li>
+                  <li><Check size={15} aria-hidden="true" /> DP 50% sebelum mulai. Untuk harga Rp800.000, DP-nya Rp400.000</li>
+                  <li><Check size={15} aria-hidden="true" /> Sisa Rp400.000 dibayar setelah website rilis</li>
                   <li><Check size={15} aria-hidden="true" /> Domain dan hosting atas nama Anda</li>
                   <li><Check size={15} aria-hidden="true" /> Komunikasi langsung dengan pembuatnya</li>
                 </ul>
@@ -455,11 +456,11 @@ export default function JasaWebsiteSurabayaPage() {
               <div className="jasa-price-terms">
                 <div>
                   <p className="jasa-price-term-num">50%</p>
-                  <p>DP sebelum pembangunan dimulai</p>
+                  <p>DP sebelum pembangunan dimulai. Contoh harga Rp800.000: DP Rp400.000.</p>
                 </div>
                 <div>
                   <p className="jasa-price-term-num">50%</p>
-                  <p>sisanya setelah website rilis di domain Anda</p>
+                  <p>sisanya setelah website rilis di domain Anda. Contoh di atas: Rp400.000.</p>
                 </div>
               </div>
               <a className="jasa-btn jasa-btn-light" href={WHATSAPP} target="_blank" rel="noreferrer">
@@ -569,8 +570,8 @@ export default function JasaWebsiteSurabayaPage() {
         <section className="jasa-closing">
           <div className="shell jasa-closing-inner">
             <Reveal>
-              <p className="jasa-label jasa-label-light">Mulai dari cerita usaha Anda</p>
-              <h2>Website usaha Anda berikutnya, kita buat yang benar sekalian.</h2>
+              <p className="jasa-label jasa-label-light">Mulai konsultasi</p>
+              <h2>Ceritakan usaha Anda. Saya balas dengan perkiraan biaya.</h2>
               <p>
                 Kirim pesan berisi jenis usaha dan website seperti apa yang Anda bayangkan. Saya balas dengan
                 pertanyaan seperlunya dan perkiraan biaya. Konsultasi ini tidak mengikat.

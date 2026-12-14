@@ -461,7 +461,7 @@
 .jasa-btn-primary, .jasa-btn-light { background: var(--oranye-gelap); }
 .jasa-label-light { background: var(--oranye-gelap); }
 .jasa-header .wordmark { min-height: 44px; }
-.jasa-header .wordmark-mark { background: var(--oranye-gelap); }
+.jasa-header .wordmark-mark { background: var(--oranye-gelap); font-family: var(--mono-jasa); font-size: 13px; font-weight: 700; letter-spacing: .04em; }
 .jasa-chip.is-active { background: var(--oranye-gelap); }
 .jasa-chip.is-active span { color: #fff; }
 .jasa-step-num { background: var(--oranye-gelap); }
