@@ -117,7 +117,7 @@ const termasuk = [
   "Desain menyesuaikan identitas usaha Anda, bukan template pasaran",
   "Tampilan rapi di HP dan komputer",
   "Tombol kontak langsung ke email atau WhatsApp usaha Anda",
-  "Judul dan deskripsi halaman disiapkan agar mudah ditemukan di Google",
+  "Judul, deskripsi, dan struktur halaman disiapkan agar Google bisa membaca isi website Anda dengan benar",
   "Bantuan memasang domain dan hosting sampai website bisa dibuka publik",
   "Panduan singkat cara meminta perubahan konten setelah rilis",
 ];
@@ -186,6 +186,11 @@ const faq = [
     tanya: "Setelah rilis, siapa yang merawat website?",
     jawab:
       "Perubahan kecil sesekali bisa langsung hubungi saya. Bila Anda ingin perawatan rutin seperti pembaruan konten berkala, kita buat kesepakatan terpisah yang jelas isinya. Tanpa kesepakatan pun website tetap berjalan karena domain dan hosting atas nama Anda.",
+  },
+  {
+    tanya: "Apakah website saya pasti muncul nomor satu di Google?",
+    jawab:
+      "Tidak ada yang bisa menjanjikan itu, dan saya tidak akan menjanjikannya. Yang saya siapkan adalah fondasinya: judul dan deskripsi halaman yang jelas, struktur yang rapi, dan halaman yang cepat dibuka. Posisi di Google juga dipengaruhi isi, ulasan, dan seberapa aktif usaha Anda memperbarui informasinya.",
   },
   {
     tanya: "Usaha saya di luar Surabaya, bisa?",
@@ -259,7 +264,6 @@ export default function JasaWebsiteSurabayaPage() {
 
       <main>
         <section className="jasa-hero">
-          <span className="jasa-hero-ghost" aria-hidden="true">JASA WEBSITE</span>
           <span className="jasa-hero-vertical" aria-hidden="true">Surabaya · dikerjakan sendiri · konsultasi via WhatsApp</span>
           <div className="shell jasa-hero-grid">
             <Reveal className="jasa-hero-copy">
@@ -341,19 +345,6 @@ export default function JasaWebsiteSurabayaPage() {
           </div>
         </section>
 
-        <div className="jasa-strip" aria-hidden="true">
-          <div className="jasa-strip-track">
-            {[0, 1].map((copy) => (
-              <span key={copy} className="jasa-strip-group">
-                {["Company profile", "Landing page", "Katalog produk", "Website klinik dan sekolah", "Formulir pemesanan", "Dashboard usaha"].map(
-                  (item) => (
-                    <span key={item} className="jasa-strip-item">{item}<i aria-hidden="true">/</i></span>
-                  ),
-                )}
-              </span>
-            ))}
-          </div>
-        </div>
 
         <section id="jenis" className="jasa-section">
           <div className="shell">
