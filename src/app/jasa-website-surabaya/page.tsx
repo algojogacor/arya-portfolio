@@ -108,7 +108,7 @@ const buktiLain = [
   },
   {
     nama: "Portfolio ini",
-    isi: "Situs yang sedang Anda buka. Desain editorial, cepat, dan terindeks Google.",
+    isi: "Situs yang sedang Anda buka, tempat karya dan tulisan saya terkumpul.",
     href: "https://portfolio.aryariap.my.id",
   },
 ];
@@ -207,7 +207,7 @@ const jsonLd = {
       name: "Jasa Pembuatan Website Surabaya untuk UMKM | Arya Rizky",
       url: PAGE_URL,
       inLanguage: "id",
-      dateModified: "2026-12-17",
+      dateModified: "2026-12-18",
     },
     {
       "@type": "Service",
@@ -371,7 +371,7 @@ export default function JasaWebsiteSurabayaPage() {
                       <p>{item.isi}</p>
                     </div>
                     <a className="jasa-index-link" href={item.href} target="_blank" rel="noreferrer">
-                      Contoh: {item.contoh} <ArrowUpRight size={15} aria-hidden="true" />
+                      Karya terkait: {item.contoh} <ArrowUpRight size={15} aria-hidden="true" />
                     </a>
                   </Reveal>
                 </li>
@@ -426,7 +426,7 @@ export default function JasaWebsiteSurabayaPage() {
           <div className="shell">
             <Reveal>
               <p className="jasa-label">03 · Susun kebutuhan</p>
-              <h2 className="jasa-h2">Pilih kebutuhan Anda, ringkasannya langsung terkirim.</h2>
+              <h2 className="jasa-h2">Pilih kebutuhan Anda, ringkasannya siap dikirim.</h2>
               <p className="jasa-section-lede">
                 Ini bukan kalkulator harga. Pilih jenis website dan kebutuhan Anda, lalu kirim
                 ringkasannya ke WhatsApp saya sebagai bahan konsultasi. Harga mulai tetap Rp800.000;
@@ -447,7 +447,7 @@ export default function JasaWebsiteSurabayaPage() {
               <p className="jasa-price-lede">
                 Angka itu untuk website sederhana seperti company profile atau landing page. Bila kebutuhan
                 Anda lebih besar, saya hitungkan dulu dan Anda putuskan tanpa tekanan. Tidak ada biaya
-                tersembunyi: yang disepakati di awal adalah yang Anda bayar.
+                tersembunyi: yang disepakati di awal adalah yang Anda bayar. DP 50% itu bagian dari harga total, bukan biaya tambahan di luar harga.
               </p>
               <div className="jasa-price-terms">
                 <div>
@@ -590,7 +590,7 @@ export default function JasaWebsiteSurabayaPage() {
           <p>
             © {new Date().getFullYear()} Arya Rizky Ardhi Pratama · Surabaya
             <br />
-            Halaman ini saya rawat sendiri, terakhir diperbarui 17 Desember 2026.
+            Halaman ini saya rawat sendiri, terakhir diperbarui 18 Desember 2026.
           </p>
           <nav aria-label="Tautan lain">
             <Link href="/">Portfolio</Link>
