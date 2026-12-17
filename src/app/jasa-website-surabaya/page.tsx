@@ -203,6 +203,13 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebPage",
+      name: "Jasa Pembuatan Website Surabaya untuk UMKM | Arya Rizky",
+      url: PAGE_URL,
+      inLanguage: "id",
+      dateModified: "2026-12-17",
+    },
+    {
       "@type": "Service",
       name: "Jasa Pembuatan Website Surabaya",
       serviceType: "Pembuatan website untuk bisnis dan UMKM",
@@ -264,7 +271,6 @@ export default function JasaWebsiteSurabayaPage() {
 
       <main>
         <section className="jasa-hero">
-          <span className="jasa-hero-vertical" aria-hidden="true">Surabaya · dikerjakan sendiri · konsultasi via WhatsApp</span>
           <div className="shell jasa-hero-grid">
             <Reveal className="jasa-hero-copy">
               <p className="jasa-label">Jasa website · Surabaya · untuk bisnis dan UMKM</p>
@@ -339,7 +345,6 @@ export default function JasaWebsiteSurabayaPage() {
                 <a className="jasa-ticket-cta" href="#harga">
                   Rincian harga <ArrowDown size={15} aria-hidden="true" />
                 </a>
-                <span className="jasa-stamp" aria-hidden="true">Surabaya</span>
               </aside>
             </Reveal>
           </div>
@@ -582,7 +587,11 @@ export default function JasaWebsiteSurabayaPage() {
 
       <footer className="jasa-footer">
         <div className="shell jasa-footer-inner">
-          <p>© {new Date().getFullYear()} Arya Rizky Ardhi Pratama · Surabaya</p>
+          <p>
+            © {new Date().getFullYear()} Arya Rizky Ardhi Pratama · Surabaya
+            <br />
+            Halaman ini saya rawat sendiri, terakhir diperbarui 17 Desember 2026.
+          </p>
           <nav aria-label="Tautan lain">
             <Link href="/">Portfolio</Link>
             <Link href="/work">Semua karya</Link>

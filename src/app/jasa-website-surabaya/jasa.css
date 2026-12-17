@@ -121,14 +121,6 @@
   font-family: var(--mono-jasa); font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
   color: var(--biru); border-bottom: 2px solid var(--biru);
 }
-.jasa-stamp {
-  position: absolute; top: 24px; right: 24px; padding: 6px 12px;
-  border: 3px solid var(--oranye); color: var(--oranye-gelap);
-  font-family: var(--mono-jasa); font-size: 10px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase;
-  transform: rotate(7deg); background: rgba(255, 250, 240, .85);
-}
-
-
 /* Section umum */
 .jasa-section { padding: clamp(68px, 9vw, 124px) 0; }
 .jasa-section-tint { background: var(--kertas-2); border-top: 3px solid var(--tinta); border-bottom: 3px solid var(--tinta); }
@@ -309,7 +301,6 @@
   .jasa-hero h1 { font-size: clamp(44px, 13.8vw, 66px); }
   .jasa-hero-actions .jasa-btn { flex: 1 1 100%; }
   .jasa-ticket { transform: none; box-shadow: 9px 9px 0 var(--tinta); padding: 30px 26px 26px; }
-  .jasa-stamp { display: none; }
   .jasa-price-terms { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .jasa-step { grid-template-columns: 50px minmax(0, 1fr); gap: 18px; }
   .jasa-faq-item p { padding-right: 6px; }
@@ -406,15 +397,8 @@
   display: block; margin-top: 14px; font-family: var(--mono-jasa);
   font-size: 10.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
 }
-.jasa-hero-vertical {
-  position: absolute; right: 18px; top: 50%; z-index: 1;
-  writing-mode: vertical-rl; transform: translateY(-50%) rotate(180deg);
-  font-family: var(--mono-jasa); font-size: 10px; font-weight: 700;
-  letter-spacing: .34em; text-transform: uppercase; color: var(--tinta-lembut);
-}
 .jasa-hero-actions .jasa-btn-primary { transform: rotate(-1deg); }
 .jasa-hero-actions .jasa-btn-primary:hover { transform: rotate(-1deg) translate(3px, 3px); }
-@media (max-width: 1100px) { .jasa-hero-vertical { display: none; } }
 @media (max-width: 980px) {
   .jasa-hero-grid { grid-template-columns: minmax(0, 1fr); }
   .jasa-ticket-wrap { margin-left: 0; margin-top: 8px; }
