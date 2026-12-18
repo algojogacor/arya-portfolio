@@ -4,15 +4,15 @@ import { useMemo, useState } from "react";
 import { MessageCircle, ReceiptText } from "lucide-react";
 
 const jenisOptions = [
-  { id: "company-profile", label: "Company profile", note: "Profil usaha dan layanan" },
-  { id: "landing-page", label: "Landing page", note: "Satu penawaran, satu halaman" },
+  { id: "company-profile", label: "Profil usaha", note: "Company profile: profil dan layanan" },
+  { id: "landing-page", label: "Halaman promosi", note: "Landing page: satu penawaran, satu halaman" },
   { id: "katalog", label: "Katalog produk/jasa", note: "Daftar, foto, dan harga" },
   { id: "fitur-khusus", label: "Fitur khusus", note: "Formulir, dashboard, pencatatan" },
 ] as const;
 
 const rekomendasi: Record<(typeof jenisOptions)[number]["id"], string> = {
-  "company-profile": "Company profile ringkas: profil, layanan, galeri, dan kontak dalam satu alamat yang rapi.",
-  "landing-page": "Landing page fokus: satu penawaran, bukti singkat, dan tombol WhatsApp yang jelas.",
+  "company-profile": "Profil usaha ringkas: profil, layanan, galeri, dan kontak dalam satu alamat yang rapi.",
+  "landing-page": "Halaman promosi fokus: satu penawaran, bukti singkat, dan tombol WhatsApp yang jelas.",
   katalog: "Katalog yang mudah dicari: daftar produk/jasa, foto, harga, dan tombol pesan per item.",
   "fitur-khusus": "Website dengan fitur khusus: kita petakan dulu alurnya sebelum harga final disepakati.",
 };

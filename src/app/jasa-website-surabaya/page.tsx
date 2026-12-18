@@ -46,13 +46,13 @@ export const metadata: Metadata = {
 
 const jenisWebsite = [
   {
-    nama: "Company profile",
+    nama: "Profil usaha (company profile)",
     isi: "Profil usaha, layanan, keunggulan, dan kontak dalam satu alamat yang rapi. Cocok untuk usaha jasa, klinik, sekolah, dan kantor yang ingin terlihat serius saat dicari calon pelanggan.",
     contoh: "Verax Press",
     href: "https://veraxpress.vercel.app",
   },
   {
-    nama: "Landing page promosi",
+    nama: "Halaman promosi (landing page)",
     isi: "Satu halaman fokus untuk satu penawaran: produk baru, promo, pendaftaran, atau acara. Isinya singkat, tombol kontaknya jelas, dan mudah dibagikan lewat WhatsApp maupun iklan.",
     contoh: "AVOID City",
     href: "https://avoidcity.web.id",
@@ -207,7 +207,7 @@ const jsonLd = {
       name: "Jasa Pembuatan Website Surabaya untuk UMKM | Arya Rizky",
       url: PAGE_URL,
       inLanguage: "id",
-      dateModified: "2026-12-18",
+      dateModified: "2026-12-19",
     },
     {
       "@type": "Service",
@@ -357,8 +357,8 @@ export default function JasaWebsiteSurabayaPage() {
               <p className="jasa-label">01 · Jenis website</p>
               <h2 className="jasa-h2">Mau dibuatkan yang seperti apa?</h2>
               <p className="jasa-section-lede">
-                Empat bentuk yang paling sering dibutuhkan usaha kecil dan menengah. Setiap contoh di bawah
-                adalah karya nyata yang bisa Anda buka sekarang.
+                Empat bentuk yang paling sering dibutuhkan usaha kecil dan menengah. Tautan karya terkait di
+                bawah adalah karya nyata yang bisa Anda buka sekarang, bukan contoh karangan.
               </p>
             </Reveal>
             <ol className="jasa-index">
@@ -570,7 +570,7 @@ export default function JasaWebsiteSurabayaPage() {
               <h2>Ceritakan usaha Anda. Saya balas dengan perkiraan biaya.</h2>
               <p>
                 Kirim pesan berisi jenis usaha dan website seperti apa yang Anda bayangkan. Saya balas dengan
-                pertanyaan seperlunya dan perkiraan biaya. Konsultasi ini tidak mengikat.
+                pertanyaan seperlunya dan perkiraan biaya. Konsultasi awal ini gratis dan tidak mengikat.
               </p>
               <div className="jasa-closing-actions">
                 <a className="jasa-btn jasa-btn-light" href={WHATSAPP} target="_blank" rel="noreferrer">
@@ -590,7 +590,7 @@ export default function JasaWebsiteSurabayaPage() {
           <p>
             © {new Date().getFullYear()} Arya Rizky Ardhi Pratama · Surabaya
             <br />
-            Halaman ini saya rawat sendiri, terakhir diperbarui 18 Desember 2026.
+            Halaman ini saya rawat sendiri, terakhir diperbarui 19 Desember 2026.
           </p>
           <nav aria-label="Tautan lain">
             <Link href="/">Portfolio</Link>
